@@ -5,16 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>E-Portfolio | Izzean Zulaikha</title>
   <link rel="stylesheet" href="style.css" />
-  <!-- FontAwesome & Google Fonts -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
 </head>
 <body>
+
+  <!-- Top Telemetry Ticker Bar -->
+  <div class="top-ticker">
+    <span><i class="fa-solid fa-satellite-dish"></i> DATA ENGINEERING // UTM</span>
+    <span><i class="fa-solid fa-code"></i> C++ • SQL • R • HTML/CSS</span>
+    <span><i class="fa-solid fa-cat"></i> CHIBI GALAXY EDITION</span>
+  </div>
 
   <!-- Navigation Bar -->
   <nav class="navbar">
     <div class="logo">
-      <i class="fa-solid fa-cat"></i> Izzean's Portfolio <span>.</span>
+      <i class="fa-solid fa-cat"></i> IZZ<span>.</span>PORTFOLIO
     </div>
     <ul class="nav-links">
       <li><a href="#about">About Me</a></li>
@@ -25,212 +31,251 @@
     </ul>
   </nav>
 
-  <!-- Hero Section: Real Nebula Galaxy Banner -->
+  <!-- Hero Section: Cosmic Nebula & Telemetry Banner -->
   <header class="hero-galaxy">
-    <div class="nebula-overlay"></div>
-    
+    <div class="nebula-bg"></div>
+    <div class="grid-lines"></div>
+
     <div class="hero-content">
-      <div class="badge">✨ Welcome to my e-portfolio</div>
-      <h1>Hi, I'm <span>Izzean Zulaikha Binti Norazlee</span></h1>
-      <p>Data Engineering Student in UTM</p>
-      <a href="#connect" class="btn-glow">Contact Me <i class="fa-solid fa-paper-plane"></i></a>
+      <div class="badge"><i class="fa-solid fa-sparkles"></i> COSMIC TELEMETRY PORTFOLIO</div>
+      <h1>IZZEAN <span>ZULAIKHA</span></h1>
+      <p class="hero-sub">Bachelor of Computer Science (Data Engineering) • Aspiring Software & Data Engineer</p>
+
+      <div class="hero-stats">
+        <div class="stat-pill">
+          <strong>3.53</strong>
+          <span>PASUM CGPA</span>
+        </div>
+        <div class="stat-pill">
+          <strong>8A 1B</strong>
+          <span>SPM RESULT</span>
+        </div>
+        <div class="stat-pill">
+          <strong>03</strong>
+          <span>INDUSTRY LOGS</span>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#projects" class="btn-primary">Explore Projects <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="#connect" class="btn-secondary">Connect With Me</a>
+      </div>
     </div>
 
-    <!-- 4 Chibi Walking Cats on Hero Banner -->
-    <div class="walking-cats-container">
-      <div class="chibi-cat cat-1">🐱🐾</div>
-      <div class="chibi-cat cat-2">🐈✨</div>
-      <div class="chibi-cat cat-3">🐾🐱</div>
-      <div class="chibi-cat cat-4">🐈‍⬛💖</div>
+    <!-- 4 Walking Chibi Cats on Banner Track -->
+    <div class="cat-track">
+      <div class="chibi-walker c1">🐱<span>🐾</span></div>
+      <div class="chibi-walker c2">🐈<span>✨</span></div>
+      <div class="chibi-walker c3">🐾<span>🐱</span></div>
+      <div class="chibi-walker c4">🐈‍⬛<span>💙</span></div>
     </div>
   </header>
 
-  <!-- 1. Section: About Me -->
+  <!-- 1. About Me -->
   <section id="about" class="section">
-    <h2 class="section-title">About Me</h2>
-    <div class="glass-card about-container">
-      <div class="cat-badge-corner"><i class="fa-solid fa-paw"></i></div>
+    <div class="section-header">
+      <span class="sec-tag">// 01 PROFILE</span>
+      <h2 class="section-title">About Me</h2>
+    </div>
+
+    <div class="telemetry-card about-box">
+      <div class="card-top-bar">
+        <span>SYS.PROFILE // ABOUT_ME</span>
+        <span>STATUS: ACTIVE</span>
+      </div>
       <p>
-        Welcome to my e-portfolio! I am an undergraduate student pursuing a Bachelor of Computer Science (Data Engineering) at Universiti Teknologi Malaysia, with a strong passion for data analysis, programming, and structured problem solving.
+        I am an undergraduate student pursuing a <strong>Bachelor of Computer Science (Data Engineering)</strong> at Universiti Teknologi Malaysia (UTM). I enjoy turning raw information into structured, useful systems through programming, database design, and analytical problem-solving.
       </p>
       <p>
-        I am always eager to learn new technologies, build meaningful software solutions, and continuously sharpen my technical capabilities in data management and development.
+        Outside coursework, I like building clean web interfaces, exploring data workflows, and keeping things organized—with a soft spot for deep blue galaxy aesthetics and cute chibi cats.
       </p>
     </div>
   </section>
 
-  <!-- 2. Section: My Learning Journey -->
-  <section id="learning" class="section bg-darker">
-    <h2 class="section-title">My Learning Journey</h2>
-    <div class="timeline">
-      
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="glass-card timeline-content">
-          <h3>Bachelor of Computer Science (Data Engineering)</h3>
-          <span class="institution">Universiti Teknologi Malaysia (UTM)</span>
-          <span class="date"><i class="fa-regular fa-calendar"></i> 2026 - Present</span>
-          <p>Focusing on C++ programming, data structures, database fundamentals, and discrete mathematics.</p>
+  <!-- 2. My Learning Journey -->
+  <section id="learning" class="section bg-alt">
+    <div class="section-header">
+      <span class="sec-tag">// 02 TIMELINE</span>
+      <h2 class="section-title">My Learning Journey</h2>
+    </div>
+
+    <div class="journey-grid">
+      <div class="telemetry-card journey-card">
+        <div class="card-top-bar">
+          <span>2026 – PRESENT</span>
+          <span>DEGREE</span>
         </div>
+        <h3>Bachelor of Computer Science (Data Engineering)</h3>
+        <p class="place"><i class="fa-solid fa-graduation-cap"></i> Universiti Teknologi Malaysia (UTM)</p>
+        <p>Developing foundations in C++ programming, data structures, databases, and discrete mathematics.</p>
       </div>
 
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="glass-card timeline-content">
-          <h3>Foundation in Science</h3>
-          <span class="institution">Universiti Malaya Centre for Foundation Studies (PASUM)</span>
-          <span class="date"><i class="fa-regular fa-calendar"></i> Completed: 2026</span>
-          <p>Graduated with a CGPA of 3.53 in physical and core sciences.</p>
+      <div class="telemetry-card journey-card">
+        <div class="card-top-bar">
+          <span>COMPLETED 2026</span>
+          <span>FOUNDATION</span>
         </div>
+        <h3>Foundation in Science</h3>
+        <p class="place"><i class="fa-solid fa-building-columns"></i> Universiti Malaya (PASUM)</p>
+        <p>Completed foundation studies with a <strong>CGPA of 3.53</strong> in core and physical sciences.</p>
       </div>
 
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="glass-card timeline-content">
-          <h3>Sijil Pelajaran Malaysia (SPM)</h3>
-          <span class="institution">SMK Bandar Seri Alam</span>
-          <span class="date"><i class="fa-regular fa-calendar"></i> 2020 - 2024</span>
-          <p>Achieved excellent results with <strong>8As and 1B</strong>. Served actively as the Treasurer (Bendahari) for the Library Prefects Board (Pengawas Perpustakaan).</p>
+      <div class="telemetry-card journey-card">
+        <div class="card-top-bar">
+          <span>2020 – 2024</span>
+          <span>SPM</span>
         </div>
+        <h3>Sijil Pelajaran Malaysia (SPM)</h3>
+        <p class="place"><i class="fa-solid fa-school"></i> SMK Bandar Seri Alam</p>
+        <p>Achieved <strong>8As and 1B</strong> while serving as <strong>Bendahari (Treasurer)</strong> for <strong>Pengawas Perpustakaan</strong>.</p>
       </div>
-
     </div>
   </section>
 
-  <!-- 3. Section: My Projects (3 Special Sub-pages / Clickable Cards) -->
+  <!-- 3. My Projects (3 Clickable Sub-pages) -->
   <section id="projects" class="section">
-    <h2 class="section-title">My Projects & Activities</h2>
+    <div class="section-header">
+      <span class="sec-tag">// 03 DOSSIERS</span>
+      <h2 class="section-title">My Projects</h2>
+    </div>
+
     <div class="projects-grid">
-      
-      <!-- Project 1: Industry Talk 1 -->
-      <div class="glass-card project-card">
-        <div class="project-info">
-          <h3>Industry Talk 1</h3>
-          <p>An insightful session exploring modern data engineering trends, industry expectations, and enterprise software practices.</p>
-          <div class="tags">
-            <span>Seminar</span>
-            <span>Data Engineering</span>
-          </div>
-          <!-- Clickable to dedicated view / modal / page anchor -->
-          <a href="project-talk1.html" class="project-link">View Details <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      <a href="project-talk1.html" class="telemetry-card project-card">
+        <div class="card-top-bar">
+          <span>LOG // 01</span>
+          <span>OPEN PAGE <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
         </div>
-      </div>
-
-      <!-- Project 2: Industry Talk 2 -->
-      <div class="glass-card project-card">
-        <div class="project-info">
-          <h3>Industry Talk 2</h3>
-          <p>Focused discussion on scalable cloud databases, career preparation, and real-world software architecture workflows.</p>
-          <div class="tags">
-            <span>Tech Talk</span>
-            <span>Architecture</span>
-          </div>
-          <a href="project-talk2.html" class="project-link">View Details <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        <h3>Industry Talk 1</h3>
+        <p>Key takeaways, event highlights, photos &amp; videos, and personal reflection from Industry Talk 1.</p>
+        <div class="tags">
+          <span>Summary</span>
+          <span>Media</span>
+          <span>Reflection</span>
         </div>
-      </div>
+      </a>
 
-      <!-- Project 3: Industry Visit -->
-      <div class="glass-card project-card">
-        <div class="project-info">
-          <h3>Industry Visit</h3>
-          <p>An immersive corporate visit to a premier technology company observing live data center operations and engineering teams.</p>
-          <div class="tags">
-            <span>Field Trip</span>
-            <span>Tech Company</span>
-          </div>
-          <a href="project-visit.html" class="project-link">View Details <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      <a href="project-talk2.html" class="telemetry-card project-card">
+        <div class="card-top-bar">
+          <span>LOG // 02</span>
+          <span>OPEN PAGE <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
         </div>
-      </div>
+        <h3>Industry Talk 2</h3>
+        <p>Session overview, visual documentation, and key insights from Industry Talk 2.</p>
+        <div class="tags">
+          <span>Summary</span>
+          <span>Media</span>
+          <span>Reflection</span>
+        </div>
+      </a>
 
+      <a href="project-visit.html" class="telemetry-card project-card">
+        <div class="card-top-bar">
+          <span>LOG // 03</span>
+          <span>OPEN PAGE <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+        </div>
+        <h3>Industry Visit</h3>
+        <p>On-site industry visit summary, captured photos &amp; videos, and engineering reflection.</p>
+        <div class="tags">
+          <span>Summary</span>
+          <span>Media</span>
+          <span>Reflection</span>
+        </div>
+      </a>
     </div>
   </section>
 
-  <!-- 4. Section: Tools -->
-  <section id="tools" class="section bg-darker">
-    <h2 class="section-title">Tools & Technologies</h2>
+  <!-- 4. Tools -->
+  <section id="tools" class="section bg-alt">
+    <div class="section-header">
+      <span class="sec-tag">// 04 STACK</span>
+      <h2 class="section-title">Tools</h2>
+    </div>
+
     <div class="tools-grid">
-      <div class="glass-card tool-card"><i class="fa-brands fa-cpp font-icon"></i><span>C++</span></div>
-      <div class="glass-card tool-card"><i class="fa-solid fa-database font-icon"></i><span>SQL</span></div>
-      <div class="glass-card tool-card"><i class="fa-brands fa-r-project font-icon"></i><span>R Language</span></div>
-      <div class="glass-card tool-card"><i class="fa-brands fa-html5 font-icon"></i><span>HTML5</span></div>
-      <div class="glass-card tool-card"><i class="fa-brands fa-css3-alt font-icon"></i><span>CSS3</span></div>
-      <div class="glass-card tool-card"><i class="fa-brands fa-github font-icon"></i><span>Git & GitHub</span></div>
-      <div class="glass-card tool-card"><i class="fa-solid fa-code font-icon"></i><span>Dev-C++</span></div>
+      <div class="telemetry-card tool-tile"><i class="fa-solid fa-code"></i><span>C++ / Dev-C++</span></div>
+      <div class="telemetry-card tool-tile"><i class="fa-solid fa-database"></i><span>SQL</span></div>
+      <div class="telemetry-card tool-tile"><i class="fa-brands fa-r-project"></i><span>R</span></div>
+      <div class="telemetry-card tool-tile"><i class="fa-brands fa-html5"></i><span>HTML5</span></div>
+      <div class="telemetry-card tool-tile"><i class="fa-brands fa-css3-alt"></i><span>CSS3</span></div>
+      <div class="telemetry-card tool-tile"><i class="fa-brands fa-github"></i><span>Git &amp; GitHub</span></div>
     </div>
   </section>
 
-  <!-- 5. Section: Connect With Me -->
+  <!-- 5. Connect With Me -->
   <section id="connect" class="section">
-    <h2 class="section-title">Connect With Me</h2>
-    <div class="connect-container">
-      
-      <!-- Contact Info -->
-      <div class="contact-info">
-        <h3>Let's Get in Touch! <i class="fa-solid fa-paw text-cyan"></i></h3>
-        <p>Whether you have a question, project proposal, or just want to say hi, feel free to reach out through any of these channels:</p>
-        
-        <div class="info-item">
+    <div class="section-header">
+      <span class="sec-tag">// 05 COMMS</span>
+      <h2 class="section-title">Connect With Me</h2>
+    </div>
+
+    <div class="connect-grid">
+      <div class="telemetry-card contact-details">
+        <div class="card-top-bar">
+          <span>DIRECT CHANNELS</span>
+          <span>ONLINE</span>
+        </div>
+        <h3>Reach Out Directly</h3>
+        <p>Feel free to email me, call/message my phone number, visit my GitHub, or send a note using the message box.</p>
+
+        <div class="contact-row">
           <i class="fa-solid fa-envelope"></i>
           <div>
-            <h4>Email</h4>
+            <small>EMAIL</small>
             <a href="mailto:izzeanzulaikha@graduate.utm.my">izzeanzulaikha@graduate.utm.my</a>
           </div>
         </div>
 
-        <div class="info-item">
+        <div class="contact-row">
           <i class="fa-solid fa-phone"></i>
           <div>
-            <h4>Phone</h4>
+            <small>PHONE</small>
             <a href="tel:+60167039214">016-7039214</a>
           </div>
         </div>
 
-        <div class="info-item">
+        <div class="contact-row">
           <i class="fa-brands fa-github"></i>
           <div>
-            <h4>GitHub Profile</h4>
-            <a href="https://github.com/Izzean07" target="_blank">github.com/Izzean07</a>
+            <small>GITHUB</small>
+            <a href="https://github.com/Izzean07" target="_blank" rel="noopener">github.com/Izzean07</a>
           </div>
         </div>
       </div>
 
-      <!-- Message Box Form -->
-      <div class="glass-card contact-form-box">
-        <form action="https://formspree.io/f/your-form-id" method="POST" class="contact-form">
-          <div class="form-group">
+      <div class="telemetry-card message-box">
+        <div class="card-top-bar">
+          <span>MESSAGE BOX</span>
+          <span>FORM</span>
+        </div>
+        <form action="https://formspree.io/f/your-form-id" method="POST">
+          <div class="field">
             <label for="name">Your Name</label>
-            <input type="text" id="name" name="name" placeholder="Enter your name..." required />
+            <input type="text" id="name" name="name" placeholder="Enter your name" required />
           </div>
-
-          <div class="form-group">
+          <div class="field">
             <label for="email">Your Email</label>
-            <input type="email" id="email" name="email" placeholder="example@email.com" required />
+            <input type="email" id="email" name="email" placeholder="your@email.com" required />
           </div>
-
-          <div class="form-group">
-            <label for="message">Your Message</label>
+          <div class="field">
+            <label for="message">Message</label>
             <textarea id="message" name="message" rows="4" placeholder="Write your message here..." required></textarea>
           </div>
-
-          <button type="submit" class="submit-btn">Send Message <i class="fa-solid fa-paper-plane"></i></button>
+          <button type="submit" class="btn-primary full-btn">Send Message <i class="fa-solid fa-paper-plane"></i></button>
         </form>
       </div>
-
     </div>
   </section>
 
-  <!-- Walking Chibi Cats Footer Bar -->
-  <div class="footer-cat-bar">
-    <div class="footer-cats-track">
-      <span>🐱🐾</span>
-      <span>🐈✨</span>
-      <span>🐾🐱</span>
-      <span>🐈‍⬛💖</span>
-    </div>
+  <!-- Walking Chibi Cats Strip -->
+  <div class="cat-track footer-track">
+    <div class="chibi-walker c1">🐱<span>🐾</span></div>
+    <div class="chibi-walker c2">🐈<span>✨</span></div>
+    <div class="chibi-walker c3">🐾<span>🐱</span></div>
+    <div class="chibi-walker c4">🐈‍⬛<span>💙</span></div>
   </div>
 
   <footer>
-    <p>&copy; 2026 Izzean Zulaikha. All Rights Reserved.</p>
+    <p>&copy; 2026 Izzean Zulaikha • Built for GitHub Pages</p>
   </footer>
 
 </body>
