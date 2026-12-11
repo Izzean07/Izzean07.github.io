@@ -39,7 +39,7 @@
     <div class="hero-content">
       <div class="badge"><i class="fa-solid fa-sparkles"></i> COSMIC TELEMETRY PORTFOLIO</div>
       <h1>IZZEAN <span>ZULAIKHA</span></h1>
-      <p class="hero-sub">Bachelor of Computer Science (Data Engineering) • Aspiring Software & Data Engineer</p>
+      <p class="hero-sub">Bachelor of Computer Science (Data Engineering) • Aspiring Software &amp; Data Engineer</p>
 
       <div class="hero-stats">
         <div class="stat-pill">
@@ -73,12 +73,12 @@
 
   <!-- 1. About Me -->
   <section id="about" class="section">
-    <div class="section-header">
+    <div class="section-header reveal">
       <span class="sec-tag">// 01 PROFILE</span>
       <h2 class="section-title">About Me</h2>
     </div>
 
-    <div class="telemetry-card about-box">
+    <div class="telemetry-card about-box reveal reveal-delay-1">
       <div class="card-top-bar">
         <span>SYS.PROFILE // ABOUT_ME</span>
         <span>STATUS: ACTIVE</span>
@@ -92,55 +92,100 @@
     </div>
   </section>
 
-  <!-- 2. My Learning Journey -->
+  <!-- 2. My Learning Journey (Interactive Side Detail Panel) -->
   <section id="learning" class="section bg-alt">
-    <div class="section-header">
+    <div class="section-header reveal">
       <span class="sec-tag">// 02 TIMELINE</span>
       <h2 class="section-title">My Learning Journey</h2>
+      <p class="section-hint">Click any stage to inspect details on the side panel.</p>
     </div>
 
-    <div class="journey-grid">
-      <div class="telemetry-card journey-card">
-        <div class="card-top-bar">
-          <span>2026 – PRESENT</span>
-          <span>DEGREE</span>
-        </div>
-        <h3>Bachelor of Computer Science (Data Engineering)</h3>
-        <p class="place"><i class="fa-solid fa-graduation-cap"></i> Universiti Teknologi Malaysia (UTM)</p>
-        <p>Developing foundations in C++ programming, data structures, databases, and discrete mathematics.</p>
+    <div class="learning-split">
+      <!-- Left: Clickable Stage Cards -->
+      <div class="journey-list reveal reveal-left">
+        <button type="button" class="telemetry-card journey-card is-active" data-stage="utm">
+          <div class="card-top-bar">
+            <span>2026 – PRESENT</span>
+            <span>DEGREE <i class="fa-solid fa-chevron-right"></i></span>
+          </div>
+          <h3>Bachelor of Computer Science (Data Engineering)</h3>
+          <p class="place"><i class="fa-solid fa-graduation-cap"></i> Universiti Teknologi Malaysia (UTM)</p>
+          <p>Developing foundations in C++ programming, data structures, databases, and discrete mathematics.</p>
+        </button>
+
+        <button type="button" class="telemetry-card journey-card" data-stage="pasum">
+          <div class="card-top-bar">
+            <span>COMPLETED 2026</span>
+            <span>FOUNDATION <i class="fa-solid fa-chevron-right"></i></span>
+          </div>
+          <h3>Foundation in Science</h3>
+          <p class="place"><i class="fa-solid fa-building-columns"></i> Universiti Malaya (PASUM)</p>
+          <p>Completed foundation studies with a <strong>CGPA of 3.53</strong> in core and physical sciences.</p>
+        </button>
+
+        <button type="button" class="telemetry-card journey-card" data-stage="spm">
+          <div class="card-top-bar">
+            <span>2020 – 2024</span>
+            <span>SPM <i class="fa-solid fa-chevron-right"></i></span>
+          </div>
+          <h3>Sijil Pelajaran Malaysia (SPM)</h3>
+          <p class="place"><i class="fa-solid fa-school"></i> SMK Bandar Seri Alam</p>
+          <p>Achieved <strong>8As and 1B</strong> while serving as <strong>Bendahari (Treasurer)</strong> for <strong>Pengawas Perpustakaan</strong>.</p>
+        </button>
       </div>
 
-      <div class="telemetry-card journey-card">
+      <!-- Right: Side Inspector / Pop-out Detail Panel -->
+      <aside id="learning-side-panel" class="telemetry-card learning-side-panel reveal reveal-right" aria-live="polite">
         <div class="card-top-bar">
-          <span>COMPLETED 2026</span>
-          <span>FOUNDATION</span>
+          <span id="lp-code">TELEMETRY // UTM-CSDE</span>
+          <button type="button" id="lp-close" class="panel-close-btn" aria-label="Close side panel">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
         </div>
-        <h3>Foundation in Science</h3>
-        <p class="place"><i class="fa-solid fa-building-columns"></i> Universiti Malaya (PASUM)</p>
-        <p>Completed foundation studies with a <strong>CGPA of 3.53</strong> in core and physical sciences.</p>
-      </div>
 
-      <div class="telemetry-card journey-card">
-        <div class="card-top-bar">
-          <span>2020 – 2024</span>
-          <span>SPM</span>
+        <span id="lp-period" class="lp-badge">2026 – PRESENT</span>
+        <h3 id="lp-title">Bachelor of Computer Science (Data Engineering)</h3>
+        <p id="lp-institution" class="lp-institution">Universiti Teknologi Malaysia (UTM)</p>
+
+        <div class="lp-metrics">
+          <div class="lp-metric">
+            <small id="lp-m1-label">TRACK</small>
+            <strong id="lp-m1-val">Data Engineering</strong>
+          </div>
+          <div class="lp-metric">
+            <small id="lp-m2-label">STATUS</small>
+            <strong id="lp-m2-val">Undergraduate</strong>
+          </div>
         </div>
-        <h3>Sijil Pelajaran Malaysia (SPM)</h3>
-        <p class="place"><i class="fa-solid fa-school"></i> SMK Bandar Seri Alam</p>
-        <p>Achieved <strong>8As and 1B</strong> while serving as <strong>Bendahari (Treasurer)</strong> for <strong>Pengawas Perpustakaan</strong>.</p>
-      </div>
+
+        <div class="lp-block">
+          <h4>Key Focus &amp; Highlights</h4>
+          <p id="lp-summary">
+            Pursuing a degree in Data Engineering at UTM, focusing on programming logic, data workflows, database concepts, and analytical problem-solving.
+          </p>
+        </div>
+
+        <div class="lp-block">
+          <h4>Core Modules &amp; Roles</h4>
+          <ul id="lp-highlights" class="lp-list">
+            <li>C++ programming &amp; structured problem solving</li>
+            <li>Database concepts, SQL &amp; data pipelines</li>
+            <li>Statistics, R &amp; discrete mathematics</li>
+          </ul>
+        </div>
+      </aside>
     </div>
   </section>
 
   <!-- 3. My Projects (3 Clickable Sub-pages) -->
   <section id="projects" class="section">
-    <div class="section-header">
+    <div class="section-header reveal">
       <span class="sec-tag">// 03 DOSSIERS</span>
       <h2 class="section-title">My Projects</h2>
     </div>
 
     <div class="projects-grid">
-      <a href="project-talk1.html" class="telemetry-card project-card">
+      <a href="project-talk1.html" class="telemetry-card project-card reveal reveal-delay-1">
         <div class="card-top-bar">
           <span>LOG // 01</span>
           <span>OPEN PAGE <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
@@ -154,7 +199,7 @@
         </div>
       </a>
 
-      <a href="project-talk2.html" class="telemetry-card project-card">
+      <a href="project-talk2.html" class="telemetry-card project-card reveal reveal-delay-2">
         <div class="card-top-bar">
           <span>LOG // 02</span>
           <span>OPEN PAGE <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
@@ -168,7 +213,7 @@
         </div>
       </a>
 
-      <a href="project-visit.html" class="telemetry-card project-card">
+      <a href="project-visit.html" class="telemetry-card project-card reveal reveal-delay-3">
         <div class="card-top-bar">
           <span>LOG // 03</span>
           <span>OPEN PAGE <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
@@ -186,30 +231,30 @@
 
   <!-- 4. Tools -->
   <section id="tools" class="section bg-alt">
-    <div class="section-header">
+    <div class="section-header reveal">
       <span class="sec-tag">// 04 STACK</span>
       <h2 class="section-title">Tools</h2>
     </div>
 
     <div class="tools-grid">
-      <div class="telemetry-card tool-tile"><i class="fa-solid fa-code"></i><span>C++ / Dev-C++</span></div>
-      <div class="telemetry-card tool-tile"><i class="fa-solid fa-database"></i><span>SQL</span></div>
-      <div class="telemetry-card tool-tile"><i class="fa-brands fa-r-project"></i><span>R</span></div>
-      <div class="telemetry-card tool-tile"><i class="fa-brands fa-html5"></i><span>HTML5</span></div>
-      <div class="telemetry-card tool-tile"><i class="fa-brands fa-css3-alt"></i><span>CSS3</span></div>
-      <div class="telemetry-card tool-tile"><i class="fa-brands fa-github"></i><span>Git &amp; GitHub</span></div>
+      <div class="telemetry-card tool-tile reveal reveal-delay-1"><i class="fa-solid fa-code"></i><span>C++ / Dev-C++</span></div>
+      <div class="telemetry-card tool-tile reveal reveal-delay-2"><i class="fa-solid fa-database"></i><span>SQL</span></div>
+      <div class="telemetry-card tool-tile reveal reveal-delay-3"><i class="fa-brands fa-r-project"></i><span>R</span></div>
+      <div class="telemetry-card tool-tile reveal reveal-delay-4"><i class="fa-brands fa-html5"></i><span>HTML5</span></div>
+      <div class="telemetry-card tool-tile reveal reveal-delay-5"><i class="fa-brands fa-css3-alt"></i><span>CSS3</span></div>
+      <div class="telemetry-card tool-tile reveal reveal-delay-6"><i class="fa-brands fa-github"></i><span>Git &amp; GitHub</span></div>
     </div>
   </section>
 
   <!-- 5. Connect With Me -->
   <section id="connect" class="section">
-    <div class="section-header">
+    <div class="section-header reveal">
       <span class="sec-tag">// 05 COMMS</span>
       <h2 class="section-title">Connect With Me</h2>
     </div>
 
     <div class="connect-grid">
-      <div class="telemetry-card contact-details">
+      <div class="telemetry-card contact-details reveal reveal-left">
         <div class="card-top-bar">
           <span>DIRECT CHANNELS</span>
           <span>ONLINE</span>
@@ -242,7 +287,7 @@
         </div>
       </div>
 
-      <div class="telemetry-card message-box">
+      <div class="telemetry-card message-box reveal reveal-right">
         <div class="card-top-bar">
           <span>MESSAGE BOX</span>
           <span>FORM</span>
@@ -277,6 +322,132 @@
   <footer>
     <p>&copy; 2026 Izzean Zulaikha • Built for GitHub Pages</p>
   </footer>
+
+  <script>
+    (function () {
+      const stages = {
+        utm: {
+          code: "TELEMETRY // UTM-CSDE",
+          period: "2026 – PRESENT",
+          title: "Bachelor of Computer Science (Data Engineering)",
+          institution: "Universiti Teknologi Malaysia (UTM)",
+          m1Label: "TRACK",
+          m1Val: "Data Engineering",
+          m2Label: "STATUS",
+          m2Val: "Undergraduate",
+          summary:
+            "Pursuing a degree in Data Engineering at UTM, focusing on programming logic, data workflows, database concepts, and analytical problem-solving.",
+          highlights: [
+            "C++ programming & structured problem solving",
+            "Database concepts, SQL & data pipelines",
+            "Statistics, R & discrete mathematics"
+          ]
+        },
+        pasum: {
+          code: "TELEMETRY // UM-PASUM",
+          period: "COMPLETED 2026",
+          title: "Foundation in Science",
+          institution: "Universiti Malaya Centre for Foundation Studies (PASUM)",
+          m1Label: "CGPA",
+          m1Val: "3.53",
+          m2Label: "LEVEL",
+          m2Val: "Foundation",
+          summary:
+            "Completed pre-university science foundation studies at Universiti Malaya with a CGPA of 3.53, building analytical discipline and quantitative skills.",
+          highlights: [
+            "Graduated with 3.53 CGPA",
+            "Strong quantitative & scientific foundation",
+            "Prepared transition into Computer Science"
+          ]
+        },
+        spm: {
+          code: "TELEMETRY // SMK-BSA-SPM",
+          period: "2020 – 2024",
+          title: "Sijil Pelajaran Malaysia (SPM)",
+          institution: "SMK Bandar Seri Alam",
+          m1Label: "RESULT",
+          m1Val: "8As 1B",
+          m2Label: "ROLE",
+          m2Val: "Bendahari",
+          summary:
+            "Earned 8As and 1B in SPM at SMK Bandar Seri Alam while taking on leadership responsibility as Bendahari (Treasurer) for Pengawas Perpustakaan.",
+          highlights: [
+            "SPM achievement: 8As and 1B",
+            "Bendahari (Treasurer) — Pengawas Perpustakaan",
+            "Financial tracking, record-keeping & teamwork"
+          ]
+        }
+      };
+
+      const cards = document.querySelectorAll(".journey-card");
+      const panel = document.getElementById("learning-side-panel");
+      const closeBtn = document.getElementById("lp-close");
+
+      function renderStage(key) {
+        const data = stages[key];
+        if (!data) return;
+
+        document.getElementById("lp-code").textContent = data.code;
+        document.getElementById("lp-period").textContent = data.period;
+        document.getElementById("lp-title").textContent = data.title;
+        document.getElementById("lp-institution").textContent = data.institution;
+        document.getElementById("lp-m1-label").textContent = data.m1Label;
+        document.getElementById("lp-m1-val").textContent = data.m1Val;
+        document.getElementById("lp-m2-label").textContent = data.m2Label;
+        document.getElementById("lp-m2-val").textContent = data.m2Val;
+        document.getElementById("lp-summary").textContent = data.summary;
+
+        const listEl = document.getElementById("lp-highlights");
+        listEl.innerHTML = "";
+        data.highlights.forEach((item) => {
+          const li = document.createElement("li");
+          li.textContent = item;
+          listEl.appendChild(li);
+        });
+
+        cards.forEach((btn) => {
+          btn.classList.toggle("is-active", btn.dataset.stage === key);
+        });
+
+        panel.classList.remove("is-collapsed");
+        panel.classList.remove("panel-pop");
+        void panel.offsetWidth;
+        panel.classList.add("panel-pop");
+      }
+
+      cards.forEach((btn) => {
+        btn.addEventListener("click", () => renderStage(btn.dataset.stage));
+      });
+
+      closeBtn.addEventListener("click", () => {
+        panel.classList.add("is-collapsed");
+        cards.forEach((btn) => btn.classList.remove("is-active"));
+      });
+
+      const revealEls = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) {
+        revealEls.forEach((el) => el.classList.add("is-visible"));
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.14,
+          rootMargin: "0px 0px -40px 0px"
+        }
+      );
+
+      revealEls.forEach((el) => observer.observe(el));
+    })();
+  </script>
 
 </body>
 </html>
