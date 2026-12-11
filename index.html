@@ -92,90 +92,90 @@
     </div>
   </section>
 
-  <!-- 2. My Learning Journey (Interactive Side Detail Panel) -->
+  <!-- 2. My Learning Journey (Edge Slide-Out Drawer from Right Edge) -->
   <section id="learning" class="section bg-alt">
     <div class="section-header reveal">
       <span class="sec-tag">// 02 TIMELINE</span>
       <h2 class="section-title">My Learning Journey</h2>
-      <p class="section-hint">Click any stage to inspect details on the side panel.</p>
+      <p class="section-hint">Click any stage to slide out its inspector panel from the right edge.</p>
     </div>
 
-    <div class="learning-split">
-      <!-- Left: Clickable Stage Cards -->
-      <div class="journey-list reveal reveal-left">
-        <button type="button" class="telemetry-card journey-card is-active" data-stage="utm">
-          <div class="card-top-bar">
-            <span>2026 – PRESENT</span>
-            <span>DEGREE <i class="fa-solid fa-chevron-right"></i></span>
-          </div>
-          <h3>Bachelor of Computer Science (Data Engineering)</h3>
-          <p class="place"><i class="fa-solid fa-graduation-cap"></i> Universiti Teknologi Malaysia (UTM)</p>
-          <p>Developing foundations in C++ programming, data structures, databases, and discrete mathematics.</p>
-        </button>
-
-        <button type="button" class="telemetry-card journey-card" data-stage="pasum">
-          <div class="card-top-bar">
-            <span>COMPLETED 2026</span>
-            <span>FOUNDATION <i class="fa-solid fa-chevron-right"></i></span>
-          </div>
-          <h3>Foundation in Science</h3>
-          <p class="place"><i class="fa-solid fa-building-columns"></i> Universiti Malaya (PASUM)</p>
-          <p>Completed foundation studies with a <strong>CGPA of 3.53</strong> in core and physical sciences.</p>
-        </button>
-
-        <button type="button" class="telemetry-card journey-card" data-stage="spm">
-          <div class="card-top-bar">
-            <span>2020 – 2024</span>
-            <span>SPM <i class="fa-solid fa-chevron-right"></i></span>
-          </div>
-          <h3>Sijil Pelajaran Malaysia (SPM)</h3>
-          <p class="place"><i class="fa-solid fa-school"></i> SMK Bandar Seri Alam</p>
-          <p>Achieved <strong>8As and 1B</strong> while serving as <strong>Bendahari (Treasurer)</strong> for <strong>Pengawas Perpustakaan</strong>.</p>
-        </button>
-      </div>
-
-      <!-- Right: Side Inspector / Pop-out Detail Panel -->
-      <aside id="learning-side-panel" class="telemetry-card learning-side-panel reveal reveal-right" aria-live="polite">
+    <div class="journey-grid reveal reveal-delay-1">
+      <button type="button" class="telemetry-card journey-card" data-stage="utm">
         <div class="card-top-bar">
-          <span id="lp-code">TELEMETRY // UTM-CSDE</span>
-          <button type="button" id="lp-close" class="panel-close-btn" aria-label="Close side panel">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
+          <span>2026 – PRESENT</span>
+          <span>DEGREE <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
         </div>
+        <h3>Bachelor of Computer Science (Data Engineering)</h3>
+        <p class="place"><i class="fa-solid fa-graduation-cap"></i> Universiti Teknologi Malaysia (UTM)</p>
+        <p>Developing foundations in C++ programming, data structures, databases, and discrete mathematics.</p>
+      </button>
 
-        <span id="lp-period" class="lp-badge">2026 – PRESENT</span>
-        <h3 id="lp-title">Bachelor of Computer Science (Data Engineering)</h3>
-        <p id="lp-institution" class="lp-institution">Universiti Teknologi Malaysia (UTM)</p>
-
-        <div class="lp-metrics">
-          <div class="lp-metric">
-            <small id="lp-m1-label">TRACK</small>
-            <strong id="lp-m1-val">Data Engineering</strong>
-          </div>
-          <div class="lp-metric">
-            <small id="lp-m2-label">STATUS</small>
-            <strong id="lp-m2-val">Undergraduate</strong>
-          </div>
+      <button type="button" class="telemetry-card journey-card" data-stage="pasum">
+        <div class="card-top-bar">
+          <span>COMPLETED 2026</span>
+          <span>FOUNDATION <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
         </div>
+        <h3>Foundation in Science</h3>
+        <p class="place"><i class="fa-solid fa-building-columns"></i> Universiti Malaya (PASUM)</p>
+        <p>Completed foundation studies with a <strong>CGPA of 3.53</strong> in core and physical sciences.</p>
+      </button>
 
-        <div class="lp-block">
-          <h4>Key Focus &amp; Highlights</h4>
-          <p id="lp-summary">
-            Pursuing a degree in Data Engineering at UTM, focusing on programming logic, data workflows, database concepts, and analytical problem-solving.
-          </p>
+      <button type="button" class="telemetry-card journey-card" data-stage="spm">
+        <div class="card-top-bar">
+          <span>2020 – 2024</span>
+          <span>SPM <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
         </div>
-
-        <div class="lp-block">
-          <h4>Core Modules &amp; Roles</h4>
-          <ul id="lp-highlights" class="lp-list">
-            <li>C++ programming &amp; structured problem solving</li>
-            <li>Database concepts, SQL &amp; data pipelines</li>
-            <li>Statistics, R &amp; discrete mathematics</li>
-          </ul>
-        </div>
-      </aside>
+        <h3>Sijil Pelajaran Malaysia (SPM)</h3>
+        <p class="place"><i class="fa-solid fa-school"></i> SMK Bandar Seri Alam</p>
+        <p>Achieved <strong>8As and 1B</strong> while serving as <strong>Bendahari (Treasurer)</strong> for <strong>Pengawas Perpustakaan</strong>.</p>
+      </button>
     </div>
   </section>
+
+  <!-- Right-Edge Slide-Out Drawer for My Learning Journey -->
+  <div id="edge-backdrop" class="edge-backdrop" hidden></div>
+  <aside id="learning-edge-drawer" class="edge-drawer" aria-hidden="true" aria-label="Learning stage details">
+    <div class="edge-drawer-head">
+      <span id="lp-code">TELEMETRY // UTM-CSDE</span>
+      <button type="button" id="lp-close" class="panel-close-btn" aria-label="Close side drawer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="edge-drawer-body">
+      <span id="lp-period" class="lp-badge">2026 – PRESENT</span>
+      <h3 id="lp-title">Bachelor of Computer Science (Data Engineering)</h3>
+      <p id="lp-institution" class="lp-institution">Universiti Teknologi Malaysia (UTM)</p>
+
+      <div class="lp-metrics">
+        <div class="lp-metric">
+          <small id="lp-m1-label">TRACK</small>
+          <strong id="lp-m1-val">Data Engineering</strong>
+        </div>
+        <div class="lp-metric">
+          <small id="lp-m2-label">STATUS</small>
+          <strong id="lp-m2-val">Undergraduate</strong>
+        </div>
+      </div>
+
+      <div class="lp-block">
+        <h4>Key Focus &amp; Highlights</h4>
+        <p id="lp-summary">
+          Pursuing a degree in Data Engineering at UTM, focusing on programming logic, data workflows, database concepts, and analytical problem-solving.
+        </p>
+      </div>
+
+      <div class="lp-block">
+        <h4>Core Modules &amp; Roles</h4>
+        <ul id="lp-highlights" class="lp-list">
+          <li>C++ programming &amp; structured problem solving</li>
+          <li>Database concepts, SQL &amp; data pipelines</li>
+          <li>Statistics, R &amp; discrete mathematics</li>
+        </ul>
+      </div>
+    </div>
+  </aside>
 
   <!-- 3. My Projects (3 Clickable Sub-pages) -->
   <section id="projects" class="section">
@@ -185,10 +185,10 @@
     </div>
 
     <div class="projects-grid">
-      <a href="project-talk1.html" class="telemetry-card project-card reveal reveal-delay-1">
+      <article class="telemetry-card project-card reveal reveal-delay-1">
         <div class="card-top-bar">
           <span>LOG // 01</span>
-          <span>OPEN PAGE <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          <span>SUBPAGE</span>
         </div>
         <h3>Industry Talk 1</h3>
         <p>Key takeaways, event highlights, photos &amp; videos, and personal reflection from Industry Talk 1.</p>
@@ -197,12 +197,15 @@
           <span>Media</span>
           <span>Reflection</span>
         </div>
-      </a>
+        <a href="project-talk1.html" class="card-action-link">
+          Open Industry Talk 1 <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </article>
 
-      <a href="project-talk2.html" class="telemetry-card project-card reveal reveal-delay-2">
+      <article class="telemetry-card project-card reveal reveal-delay-2">
         <div class="card-top-bar">
           <span>LOG // 02</span>
-          <span>OPEN PAGE <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          <span>SUBPAGE</span>
         </div>
         <h3>Industry Talk 2</h3>
         <p>Session overview, visual documentation, and key insights from Industry Talk 2.</p>
@@ -211,12 +214,15 @@
           <span>Media</span>
           <span>Reflection</span>
         </div>
-      </a>
+        <a href="project-talk2.html" class="card-action-link">
+          Open Industry Talk 2 <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </article>
 
-      <a href="project-visit.html" class="telemetry-card project-card reveal reveal-delay-3">
+      <article class="telemetry-card project-card reveal reveal-delay-3">
         <div class="card-top-bar">
           <span>LOG // 03</span>
-          <span>OPEN PAGE <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+          <span>SUBPAGE</span>
         </div>
         <h3>Industry Visit</h3>
         <p>On-site industry visit summary, captured photos &amp; videos, and engineering reflection.</p>
@@ -225,7 +231,10 @@
           <span>Media</span>
           <span>Reflection</span>
         </div>
-      </a>
+        <a href="project-visit.html" class="card-action-link">
+          Open Industry Visit <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </article>
     </div>
   </section>
 
@@ -380,10 +389,11 @@
       };
 
       const cards = document.querySelectorAll(".journey-card");
-      const panel = document.getElementById("learning-side-panel");
+      const drawer = document.getElementById("learning-edge-drawer");
+      const backdrop = document.getElementById("edge-backdrop");
       const closeBtn = document.getElementById("lp-close");
 
-      function renderStage(key) {
+      function openDrawer(key) {
         const data = stages[key];
         if (!data) return;
 
@@ -409,19 +419,36 @@
           btn.classList.toggle("is-active", btn.dataset.stage === key);
         });
 
-        panel.classList.remove("is-collapsed");
-        panel.classList.remove("panel-pop");
-        void panel.offsetWidth;
-        panel.classList.add("panel-pop");
+        backdrop.hidden = false;
+        requestAnimationFrame(() => {
+          backdrop.classList.add("is-open");
+          drawer.classList.add("is-open");
+          drawer.setAttribute("aria-hidden", "false");
+        });
+      }
+
+      function closeDrawer() {
+        drawer.classList.remove("is-open");
+        backdrop.classList.remove("is-open");
+        drawer.setAttribute("aria-hidden", "true");
+        cards.forEach((btn) => btn.classList.remove("is-active"));
+        setTimeout(() => {
+          if (!drawer.classList.contains("is-open")) {
+            backdrop.hidden = true;
+          }
+        }, 320);
       }
 
       cards.forEach((btn) => {
-        btn.addEventListener("click", () => renderStage(btn.dataset.stage));
+        btn.addEventListener("click", () => openDrawer(btn.dataset.stage));
       });
 
-      closeBtn.addEventListener("click", () => {
-        panel.classList.add("is-collapsed");
-        cards.forEach((btn) => btn.classList.remove("is-active"));
+      closeBtn.addEventListener("click", closeDrawer);
+      backdrop.addEventListener("click", closeDrawer);
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && drawer.classList.contains("is-open")) {
+          closeDrawer();
+        }
       });
 
       const revealEls = document.querySelectorAll(".reveal");
@@ -450,4 +477,5 @@
   </script>
 
 </body>
+</html>
 </html>
