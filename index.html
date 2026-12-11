@@ -28,11 +28,9 @@
   <header class="hero-galaxy">
     <div class="nebula-bg"></div>
     <div class="grid-lines"></div>
-
     <div class="hero-content">
       <h1>IZZEAN <span>ZULAIKHA</span></h1>
-      <p class="hero-sub">Bachelor of Computer Science (Data Engineering) • Aspiring Software &amp; Data Engineer</p>
-
+      <p class="hero-sub">Bachelor of Computer Science (Data Engineering) • Aspiring Software & Data Engineer</p>
       <div class="hero-stats">
         <div class="stat-pill">
           <strong>3.53</strong>
@@ -43,11 +41,10 @@
           <span>SPM RESULT</span>
         </div>
         <div class="stat-pill">
-          <strong>03</strong>
+          <strong>02</strong>
           <span>INDUSTRY LOGS</span>
         </div>
       </div>
-
       <div class="hero-actions">
         <a href="#projects" class="btn-primary">Explore Projects <i class="fa-solid fa-arrow-right"></i></a>
         <a href="#connect" class="btn-secondary">Connect With Me</a>
@@ -60,7 +57,6 @@
     <div class="section-header reveal">
       <h2 class="section-title">About Me</h2>
     </div>
-
     <div class="telemetry-card about-box reveal reveal-delay-1">
       <div class="card-top-bar">
         <span>PROFILE</span>
@@ -75,47 +71,74 @@
     </div>
   </section>
 
-  <!-- 2. My Learning Journey (Right-Edge Slide-Out Drawer) -->
+  <!-- 2. My Learning Journey (3-Stage: Compact -> Netflix Hover Preview -> Right-Edge Drawer) -->
   <section id="learning" class="section bg-alt">
     <div class="section-header reveal">
       <h2 class="section-title">My Learning Journey</h2>
-      <p class="section-hint">Click any stage to slide out its details from the right edge.</p>
+      <p class="section-hint">Hover to preview details • Click any stage to open full breakdown on the right edge.</p>
     </div>
 
     <div class="journey-grid reveal reveal-delay-1">
-      <button type="button" class="telemetry-card journey-card" data-stage="utm">
+      <!-- Stage 1: UTM -->
+      <button type="button" class="telemetry-card journey-card netflix-card" data-stage="utm">
         <div class="card-top-bar">
           <span>2026 – PRESENT</span>
           <span>DEGREE <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
         </div>
         <h3>Bachelor of Computer Science (Data Engineering)</h3>
         <p class="place"><i class="fa-solid fa-graduation-cap"></i> Universiti Teknologi Malaysia (UTM)</p>
-        <p>Developing foundations in C++ programming, data structures, databases, and discrete mathematics.</p>
+
+        <!-- Stage 2: Revealed on Hover -->
+        <div class="card-hover-detail">
+          <p>Developing foundations in C++ programming, data structures, databases, and discrete mathematics.</p>
+          <div class="hover-meta">
+            <span><i class="fa-solid fa-layer-group"></i> Data Engineering Track</span>
+            <span>Click for full details →</span>
+          </div>
+        </div>
       </button>
 
-      <button type="button" class="telemetry-card journey-card" data-stage="pasum">
+      <!-- Stage 2: PASUM -->
+      <button type="button" class="telemetry-card journey-card netflix-card" data-stage="pasum">
         <div class="card-top-bar">
           <span>COMPLETED 2026</span>
           <span>FOUNDATION <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
         </div>
         <h3>Foundation in Science</h3>
         <p class="place"><i class="fa-solid fa-building-columns"></i> Universiti Malaya (PASUM)</p>
-        <p>Completed foundation studies with a <strong>CGPA of 3.53</strong> in core and physical sciences.</p>
+
+        <!-- Stage 2: Revealed on Hover -->
+        <div class="card-hover-detail">
+          <p>Completed pre-university science foundation studies with a <strong>CGPA of 3.53</strong>.</p>
+          <div class="hover-meta">
+            <span><i class="fa-solid fa-award"></i> CGPA 3.53</span>
+            <span>Click for full details →</span>
+          </div>
+        </div>
       </button>
 
-      <button type="button" class="telemetry-card journey-card" data-stage="spm">
+      <!-- Stage 3: SPM -->
+      <button type="button" class="telemetry-card journey-card netflix-card" data-stage="spm">
         <div class="card-top-bar">
           <span>2020 – 2024</span>
           <span>SPM <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
         </div>
         <h3>Sijil Pelajaran Malaysia (SPM)</h3>
         <p class="place"><i class="fa-solid fa-school"></i> SMK Bandar Seri Alam</p>
-        <p>Achieved <strong>8As and 1B</strong> while serving as <strong>Bendahari (Treasurer)</strong> for <strong>Pengawas Perpustakaan</strong>.</p>
+
+        <!-- Stage 2: Revealed on Hover -->
+        <div class="card-hover-detail">
+          <p>Achieved <strong>8As and 1B</strong> while serving as <strong>Bendahari</strong> for Pengawas Perpustakaan.</p>
+          <div class="hover-meta">
+            <span><i class="fa-solid fa-star"></i> 8As 1B • Bendahari</span>
+            <span>Click for full details →</span>
+          </div>
+        </div>
       </button>
     </div>
   </section>
 
-  <!-- Right-Edge Floating Side Panel -->
+  <!-- Stage 3: Right-Edge Floating Side Panel -->
   <aside id="learning-edge-drawer" class="edge-drawer" aria-hidden="true" aria-label="Learning stage details">
     <div class="edge-drawer-head">
       <span id="lp-code">PROFILE // UTM-CSDE</span>
@@ -123,7 +146,6 @@
         <i class="fa-solid fa-xmark"></i>
       </button>
     </div>
-
     <div class="edge-drawer-body">
       <span id="lp-period" class="lp-badge">2026 – PRESENT</span>
       <h3 id="lp-title">Bachelor of Computer Science (Data Engineering)</h3>
@@ -131,79 +153,76 @@
 
       <div class="lp-metrics">
         <div class="lp-metric">
-          <small id="lp-m1-label">DEPARTMENT</small>
+          <small id="lp-m1-label">TRACK</small>
           <strong id="lp-m1-val">Data Engineering</strong>
         </div>
         <div class="lp-metric">
-          <small id="lp-m2-label">LEVEL</small>
+          <small id="lp-m2-label">STATUS</small>
           <strong id="lp-m2-val">Undergraduate</strong>
         </div>
       </div>
 
       <div class="lp-block">
-        <h4>Key Focus &amp; Highlights</h4>
+        <h4>Key Focus & Highlights</h4>
         <p id="lp-summary">
           Pursuing a degree in Data Engineering at UTM, focusing on programming logic, data workflows, database concepts, and analytical problem-solving.
         </p>
       </div>
 
       <div class="lp-block">
-        <h4>Core Modules &amp; Roles</h4>
+        <h4>Core Modules & Roles</h4>
         <ul id="lp-highlights" class="lp-list">
-          <li>C++ programming &amp; structured problem solving</li>
-          <li>Database concepts, SQL &amp; data pipelines</li>
-          <li>Statistics, R &amp; discrete mathematics</li>
+          <li>C++ programming & structured problem solving</li>
+          <li>Database concepts, SQL & data pipelines</li>
+          <li>Statistics, R & discrete mathematics</li>
         </ul>
       </div>
     </div>
   </aside>
 
-  <!-- 3. My Projects (Side-by-Side 3 Cards) -->
+  <!-- 3. My Projects (2 Cards: Industry Talk 1 & 2 with Netflix Hover Preview) -->
   <section id="projects" class="section">
     <div class="section-header reveal">
       <h2 class="section-title">My Projects</h2>
+      <p class="section-hint">Hover to preview • Click to open full talk page.</p>
     </div>
 
     <div class="projects-grid">
-      <a href="project-talk1.html" class="telemetry-card project-card reveal reveal-delay-1">
+      <a href="project-talk1.html" class="telemetry-card project-card netflix-card reveal reveal-delay-1">
         <div class="card-top-bar">
           <span>INDUSTRY TALK 1</span>
           <span>OPEN PAGE <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
         </div>
         <h3>Industry Talk 1</h3>
-        <p>Key takeaways, event highlights, photos &amp; videos, and personal reflection from Industry Talk 1.</p>
-        <div class="tags">
-          <span>Summary</span>
-          <span>Media</span>
-          <span>Reflection</span>
+        <p class="project-sub">Industry Sharing Session & Data Engineering Insights</p>
+
+        <!-- Revealed on Hover -->
+        <div class="card-hover-detail">
+          <p>Key takeaways, event highlights, photos & videos, and personal reflection from Industry Talk 1.</p>
+          <div class="tags">
+            <span>Summary</span>
+            <span>Media</span>
+            <span>Reflection</span>
+          </div>
         </div>
       </a>
 
-      <a href="project-talk2.html" class="telemetry-card project-card reveal reveal-delay-2">
+      <a href="project-talk2.html" class="telemetry-card project-card netflix-card reveal reveal-delay-2">
         <div class="card-top-bar">
           <span>INDUSTRY TALK 2</span>
           <span>OPEN PAGE <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
         </div>
         <h3>Industry Talk 2</h3>
-        <p>Session overview, visual documentation, and key insights from Industry Talk 2.</p>
-        <div class="tags">
-          <span>Summary</span>
-          <span>Media</span>
-          <span>Reflection</span>
-        </div>
-      </a>
+        <p class="project-sub">Career Perspectives & Real-World Software Workflows</p>
 
-      <a href="project-visit.html" class="telemetry-card project-card reveal reveal-delay-3">
-        <div class="card-top-bar">
-          <span>INDUSTRY VISIT</span>
-          <span>OPEN PAGE <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
-        </div>
-        <h3>Industry Visit</h3>
-        <p>On-site industry visit summary, captured photos &amp; videos, and engineering reflection.</p>
-        <div class="tags">
-          <span>Summary</span>
-          <span>Media</span>
-          <span>Reflection</span>
+        <!-- Revealed on Hover -->
+        <div class="card-hover-detail">
+          <p>Session overview, visual documentation, and key insights from Industry Talk 2.</p>
+          <div class="tags">
+            <span>Summary</span>
+            <span>Media</span>
+            <span>Reflection</span>
+          </div>
         </div>
       </a>
     </div>
@@ -214,7 +233,6 @@
     <div class="section-header reveal">
       <h2 class="section-title">Tools</h2>
     </div>
-
     <div class="tools-grid">
       <div class="telemetry-card tool-tile reveal reveal-delay-1"><i class="fa-solid fa-code"></i><span>C++</span></div>
       <div class="telemetry-card tool-tile reveal reveal-delay-2"><i class="fa-brands fa-github"></i><span>GitHub</span></div>
@@ -227,7 +245,6 @@
     <div class="section-header reveal">
       <h2 class="section-title">Connect With Me</h2>
     </div>
-
     <div class="connect-grid">
       <div class="telemetry-card contact-details reveal reveal-left">
         <div class="card-top-bar">
@@ -287,7 +304,7 @@
   </section>
 
   <footer>
-    <p>&copy; 2026 Izzean Zulaikha • Built for GitHub Pages</p>
+    <p>© 2026 Izzean Zulaikha • Built for GitHub Pages</p>
   </footer>
 
   <script>
@@ -298,9 +315,9 @@
           period: "2026 – PRESENT",
           title: "Bachelor of Computer Science (Data Engineering)",
           institution: "Universiti Teknologi Malaysia (UTM)",
-          m1Label: "DEPARTMENT",
+          m1Label: "TRACK",
           m1Val: "Data Engineering",
-          m2Label: "LEVEL",
+          m2Label: "STATUS",
           m2Val: "Undergraduate",
           summary:
             "Pursuing a degree in Data Engineering at UTM, focusing on programming logic, data workflows, database concepts, and analytical problem-solving.",
@@ -332,10 +349,10 @@
           period: "2020 – 2024",
           title: "Sijil Pelajaran Malaysia (SPM)",
           institution: "SMK Bandar Seri Alam",
-          m1Label: "SPM",
+          m1Label: "RESULT",
           m1Val: "8As 1B",
-          m2Label: "LEVEL",
-          m2Val: "High School",
+          m2Label: "ROLE",
+          m2Val: "Bendahari",
           summary:
             "Earned 8As and 1B in SPM at SMK Bandar Seri Alam while taking on leadership responsibility as Bendahari (Treasurer) for Pengawas Perpustakaan.",
           highlights: [
@@ -438,6 +455,5 @@
       revealEls.forEach((el) => observer.observe(el));
     })();
   </script>
-
 </body>
 </html>
