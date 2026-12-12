@@ -4,11 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>E-Portfolio | Izzean Zulaikha</title>
-  <link rel="stylesheet" href="style.css?v=4" />
+  <link rel="stylesheet" href="style.css?v=6" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
 </head>
 <body>
+
+  <!-- Glowing Scroll Progress Bar -->
+  <div id="scroll-progress" class="scroll-progress"></div>
 
   <!-- Navigation Bar -->
   <nav class="navbar">
@@ -24,13 +27,18 @@
     </ul>
   </nav>
 
-  <!-- Hero Section: Cosmic Nebula Banner -->
+  <!-- Hero Section: Cosmic Nebula + Twinkling Starfield -->
   <header class="hero-galaxy">
     <div class="nebula-bg"></div>
+    <div class="stars-layer stars-layer-1"></div>
+    <div class="stars-layer stars-layer-2"></div>
     <div class="grid-lines"></div>
     <div class="hero-content">
       <h1>IZZEAN <span>ZULAIKHA</span> BINTI <span>NORAZLEE</span></h1>
-      <p class="hero-sub">Bachelor of Computer Science (Data Engineering) • Student in Universiti Teknologi Malaysia</p>
+      <p class="hero-sub">
+        Bachelor of Computer Science (Data Engineering) •
+        <span id="typing-role" class="typing-text">Student in Universiti Teknologi Malaysia</span><span class="typing-cursor">|</span>
+      </p>
       <div class="hero-stats">
         <div class="stat-pill">
           <strong>3.53</strong>
@@ -71,11 +79,11 @@
     </div>
   </section>
 
-  <!-- 2. My Education (3-Stage: Compact -> Netflix Hover Preview -> Right-Edge Drawer) -->
+  <!-- 2. My Education (3-Stage: Compact -> Netflix Hover Preview -> Storytelling Right Drawer) -->
   <section id="learning" class="section bg-alt">
     <div class="section-header reveal">
       <h2 class="section-title">My Education</h2>
-      <p class="section-hint">Hover to preview details • Click any stage to open full breakdown on the right edge.</p>
+      <p class="section-hint">Hover to preview details • Click any stage to open photos, takeaways & milestones.</p>
     </div>
 
     <div class="journey-grid reveal reveal-delay-1">
@@ -93,7 +101,7 @@
           <p>Developing foundations in C++ programming, data structures, databases, and discrete mathematics.</p>
           <div class="hover-meta">
             <span><i class="fa-solid fa-layer-group"></i> Data Engineering Department</span>
-            <span>Click for full details →</span>
+            <span>Click to explore →</span>
           </div>
         </div>
       </button>
@@ -112,7 +120,7 @@
           <p>Completed pre-university science foundation studies with an average <strong>CGPA of 3.53</strong>.</p>
           <div class="hover-meta">
             <span><i class="fa-solid fa-award"></i> CGPA 3.53</span>
-            <span>Click for full details →</span>
+            <span>Click to explore →</span>
           </div>
         </div>
       </button>
@@ -131,38 +139,65 @@
           <p>Achieved <strong>8As and 1B</strong> and held a few leader position in clubs as well as participated in a competitive sport.</p>
           <div class="hover-meta">
             <span><i class="fa-solid fa-star"></i> 8As 1B</span>
-            <span>Click for full details →</span>
+            <span>Click to explore →</span>
           </div>
         </div>
       </button>
     </div>
   </section>
 
-<!-- Stage 3: Right-Edge Floating Side Panel (Photos + Summary Only) -->
-<aside id="learning-edge-drawer" class="edge-drawer" aria-hidden="true" aria-label="Learning stage details">
-  <div class="edge-drawer-head">
-    <span id="lp-code">PROFILE // UTM-CSDE</span>
-    <button type="button" id="lp-close" class="panel-close-btn" aria-label="Close side panel">
+  <!-- Stage 3: Right-Edge Floating Side Panel (Photos + Storytelling Details) -->
+  <aside id="learning-edge-drawer" class="edge-drawer" aria-hidden="true" aria-label="Learning stage details">
+    <div class="edge-drawer-head">
+      <span id="lp-code">PROFILE // UTM-CSDE</span>
+      <button type="button" id="lp-close" class="panel-close-btn" aria-label="Close side panel">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="edge-drawer-body">
+      <span id="lp-period" class="lp-badge">2026 – PRESENT</span>
+      <h3 id="lp-title">Bachelor of Computer Science (Data Engineering)</h3>
+      <p id="lp-institution" class="lp-institution">Universiti Teknologi Malaysia (UTM)</p>
+
+      <!-- Achievement & Role Pills -->
+      <div id="lp-pills" class="lp-pills"></div>
+
+      <!-- Photos Gallery with Location Captions (Click to Zoom) -->
+      <div id="lp-photos" class="lp-photo-grid"></div>
+      <p class="lp-photo-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> Click any photo to enlarge</p>
+
+      <!-- Summary -->
+      <div class="lp-block">
+        <h4>Summary</h4>
+        <p id="lp-summary">
+          Pursuing a degree in Data Engineering at UTM. Learning to solve complicated coding problems and design algorithm from scratch.
+        </p>
+      </div>
+
+      <!-- Key Takeaway Quote Box -->
+      <div class="lp-block">
+        <h4>Key Takeaway</h4>
+        <blockquote id="lp-takeaway" class="lp-quote"></blockquote>
+      </div>
+
+      <!-- Currently Exploring / Highlights Bar -->
+      <div class="lp-block">
+        <h4 id="lp-focus-title">Currently Exploring</h4>
+        <div id="lp-focus-tags" class="tags"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Full-Screen Photo Lightbox Modal -->
+  <div id="photo-lightbox" class="lightbox-modal" aria-hidden="true" role="dialog" aria-label="Enlarged photo view">
+    <button type="button" id="lb-close" class="lightbox-close" aria-label="Close photo preview">
       <i class="fa-solid fa-xmark"></i>
     </button>
-  </div>
-  <div class="edge-drawer-body">
-    <span id="lp-period" class="lp-badge">2026 – PRESENT</span>
-    <h3 id="lp-title">Bachelor of Computer Science (Data Engineering)</h3>
-    <p id="lp-institution" class="lp-institution">Universiti Teknologi Malaysia (UTM)</p>
-
-    <!-- Photos Gallery -->
-    <div id="lp-photos" class="lp-photo-grid"></div>
-
-    <!-- Summary Only -->
-    <div class="lp-block">
-      <h4>Summary</h4>
-      <p id="lp-summary">
-        Pursuing a degree in Data Engineering at UTM. Learning to solve complicated coding problems and design algorithm from scratch.
-      </p>
+    <div class="lightbox-content">
+      <img id="lb-img" src="" alt="" />
+      <p id="lb-caption" class="lightbox-caption"></p>
     </div>
   </div>
-</aside>
 
   <!-- 3. My Projects (2 Cards: Industry Talk 1 & 2 with Netflix Hover Preview) -->
   <section id="projects" class="section">
@@ -293,86 +328,196 @@
 
   <script>
     (function () {
-const stages = {
-      utm: {
-        code: "PROFILE // UTM-CSDE",
-        period: "2026 – PRESENT",
-        title: "Bachelor of Computer Science (Data Engineering)",
-        institution: "Universiti Teknologi Malaysia (UTM)",
-        photos: [
-          { src: "images/utm-1.jpg", alt: "UTM Campus Life" },
-          { src: "images/utm-2.jpg", alt: "Data Engineering Class" }
-        ],
-        summary:
-          "Pursuing a degree in Data Engineering at UTM. Learning to solve complicated coding problems and design algorithm from scratch."
-      },
-      pasum: {
-        code: "PROFILE // UM-PASUM",
-        period: "COMPLETED 2026",
-        title: "Foundation in Physical Science",
-        institution: "Universiti Malaya Centre for Foundation Studies (PASUM)",
-        photos: [
-          { src: "images/pasum-1.jpg", alt: "PASUM Universiti Malaya" },
-          { src: "images/pasum-2.jpg", alt: "PASUM Memories" }
-        ],
-        summary:
-          "Completed pre-university physical science foundation studies at Universiti Malaya with an average CGPA of 3.53, building a strong quantitative and scientific foundation before transitioning into Computer Science."
-      },
-      spm: {
-        code: "PROFILE // SMKBSA-SPM",
-        period: "2020 – 2024",
-        title: "Sijil Pelajaran Malaysia (SPM)",
-        institution: "SMK Bandar Seri Alam",
-        photos: [
-          { src: "images/spm-1.jpg", alt: "SMK Bandar Seri Alam" },
-          { src: "images/spm-2.jpg", alt: "High School Activities" }
-        ],
-        summary:
-          "Earned 8As and 1B in SPM at SMK Bandar Seri Alam while holding leadership responsibilities as Treasurer for Pengawas Perpustakaan and participating in competitive sports."
+      /* 1. Education Storytelling Data */
+      const stages = {
+        utm: {
+          code: "PROFILE // UTM-CSDE",
+          period: "2026 – PRESENT",
+          title: "Bachelor of Computer Science (Data Engineering)",
+          institution: "Universiti Teknologi Malaysia (UTM)",
+          pills: [
+            { icon: "fa-solid fa-microchip", text: "Data Engineering" },
+            { icon: "fa-solid fa-user-graduate", text: "Undergraduate" }
+          ],
+          photos: [
+            {
+              src: "images/utm-1.jpg",
+              alt: "UTM Campus Life",
+              caption: "📍 UTM Skudai • Semester 1"
+            },
+            {
+              src: "images/utm-2.jpg",
+              alt: "Data Engineering Class",
+              caption: "💻 Coding & Group Projects"
+            }
+          ],
+          summary:
+            "Pursuing a degree in Data Engineering at UTM. Learning to solve complicated coding problems and design algorithm from scratch.",
+          takeaway:
+            "\"Building logic from scratch in C++ taught me how to break intimidating problems into clear, structured steps.\"",
+          focusTitle: "Currently Exploring",
+          focusTags: ["C++ Algorithms", "Data Structures", "Discrete Mathematics", "GitHub & Web Design"]
+        },
+        pasum: {
+          code: "PROFILE // UM-PASUM",
+          period: "COMPLETED 2026",
+          title: "Foundation in Physical Science",
+          institution: "Universiti Malaya Centre for Foundation Studies (PASUM)",
+          pills: [
+            { icon: "fa-solid fa-award", text: "CGPA 3.53" },
+            { icon: "fa-solid fa-atom", text: "Physical Science" }
+          ],
+          photos: [
+            {
+              src: "images/pasum-1.jpg",
+              alt: "PASUM Universiti Malaya",
+              caption: "🏛️ PASUM • Universiti Malaya"
+            },
+            {
+              src: "images/pasum-2.jpg",
+              alt: "PASUM Memories",
+              caption: "📚 Science Foundation Milestone"
+            }
+          ],
+          summary:
+            "Completed pre-university physical science foundation studies at Universiti Malaya with an average CGPA of 3.53, building a strong quantitative and scientific foundation before transitioning into Computer Science.",
+          takeaway:
+            "\"Fast-paced foundation life trained my consistency, resilience, and discipline under tight deadlines.\"",
+          focusTitle: "Core Strengths Gained",
+          focusTags: ["Quantitative Analysis", "Mathematics & Physics", "Time Management", "Independent Study"]
+        },
+        spm: {
+          code: "PROFILE // SMKBSA-SPM",
+          period: "2020 – 2024",
+          title: "Sijil Pelajaran Malaysia (SPM)",
+          institution: "SMK Bandar Seri Alam",
+          pills: [
+            { icon: "fa-solid fa-star", text: "8As 1B SPM" },
+            { icon: "fa-solid fa-book-bookmark", text: "Bendahari • Pengawas Perpustakaan" },
+            { icon: "fa-solid fa-medal", text: "Competitive Sports" }
+          ],
+          photos: [
+            {
+              src: "images/spm-1.jpg",
+              alt: "SMK Bandar Seri Alam",
+              caption: "🏫 SMK Bandar Seri Alam"
+            },
+            {
+              src: "images/spm-2.jpg",
+              alt: "High School Activities",
+              caption: "🏅 Leadership & Sports"
+            }
+          ],
+          summary:
+            "Earned 8As and 1B in SPM at SMK Bandar Seri Alam while holding leadership responsibilities as Treasurer for Pengawas Perpustakaan and participating in competitive sports.",
+          takeaway:
+            "\"Balancing academics, club treasury duties, and competitive sports shaped my teamwork and accountability.\"",
+          focusTitle: "Key Activities & Skills",
+          focusTags: ["Club Treasury", "Team Leadership", "Competitive Sports", "Academic Excellence"]
+        }
+      };
+
+      const cards = document.querySelectorAll(".journey-card");
+      const drawer = document.getElementById("learning-edge-drawer");
+      const closeBtn = document.getElementById("lp-close");
+
+      /* 2. Photo Lightbox Controls */
+      const lightbox = document.getElementById("photo-lightbox");
+      const lbImg = document.getElementById("lb-img");
+      const lbCaption = document.getElementById("lb-caption");
+      const lbClose = document.getElementById("lb-close");
+
+      function openLightbox(src, alt, caption) {
+        lbImg.src = src;
+        lbImg.alt = alt || "";
+        lbCaption.textContent = caption || alt || "";
+        lightbox.classList.add("is-open");
+        lightbox.setAttribute("aria-hidden", "false");
       }
-    };
 
-    const cards = document.querySelectorAll(".journey-card");
-    const drawer = document.getElementById("learning-edge-drawer");
-    const closeBtn = document.getElementById("lp-close");
+      function closeLightbox() {
+        lightbox.classList.remove("is-open");
+        lightbox.setAttribute("aria-hidden", "true");
+      }
 
-    function openDrawer(key) {
-      const data = stages[key];
-      if (!data) return;
-
-      document.getElementById("lp-code").textContent = data.code;
-      document.getElementById("lp-period").textContent = data.period;
-      document.getElementById("lp-title").textContent = data.title;
-      document.getElementById("lp-institution").textContent = data.institution;
-      document.getElementById("lp-summary").textContent = data.summary;
-
-      const photoGrid = document.getElementById("lp-photos");
-      photoGrid.innerHTML = "";
-      data.photos.forEach((photo) => {
-        const slot = document.createElement("div");
-        slot.className = "lp-photo-item";
-
-        const img = document.createElement("img");
-        img.src = photo.src;
-        img.alt = photo.alt;
-        img.onerror = function () {
-          slot.innerHTML =
-            '<div class="lp-photo-placeholder"><i class="fa-regular fa-image"></i><span>' +
-            photo.src +
-            "</span></div>";
-        };
-
-        slot.appendChild(img);
-        photoGrid.appendChild(slot);
+      lbClose.addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) closeLightbox();
       });
 
-      cards.forEach((btn) => {
-        btn.classList.toggle("is-active", btn.dataset.stage === key);
-      });
+      /* 3. Right-Edge Drawer Controls */
+      function openDrawer(key) {
+        const data = stages[key];
+        if (!data) return;
 
-      drawer.classList.add("is-open");
-      drawer.setAttribute("aria-hidden", "false");
-    }
+        document.getElementById("lp-code").textContent = data.code;
+        document.getElementById("lp-period").textContent = data.period;
+        document.getElementById("lp-title").textContent = data.title;
+        document.getElementById("lp-institution").textContent = data.institution;
+        document.getElementById("lp-summary").textContent = data.summary;
+        document.getElementById("lp-takeaway").textContent = data.takeaway;
+        document.getElementById("lp-focus-title").textContent = data.focusTitle;
+
+        /* Achievement Pills */
+        const pillsEl = document.getElementById("lp-pills");
+        pillsEl.innerHTML = "";
+        data.pills.forEach((pill) => {
+          const span = document.createElement("span");
+          span.className = "lp-pill";
+          span.innerHTML = '<i class="' + pill.icon + '"></i> ' + pill.text;
+          pillsEl.appendChild(span);
+        });
+
+        /* Photos Gallery with Caption & Click-to-Enlarge */
+        const photoGrid = document.getElementById("lp-photos");
+        photoGrid.innerHTML = "";
+        data.photos.forEach((photo) => {
+          const slot = document.createElement("div");
+          slot.className = "lp-photo-item";
+
+          const img = document.createElement("img");
+          img.src = photo.src;
+          img.alt = photo.alt;
+
+          const cap = document.createElement("span");
+          cap.className = "lp-photo-caption";
+          cap.textContent = photo.caption;
+
+          img.onload = function () {
+            slot.classList.add("has-photo");
+            slot.addEventListener("click", () => openLightbox(photo.src, photo.alt, photo.caption));
+          };
+
+          img.onerror = function () {
+            slot.innerHTML =
+              '<div class="lp-photo-placeholder"><i class="fa-regular fa-image"></i><span>' +
+              photo.src +
+              "</span><small>" +
+              photo.caption +
+              "</small></div>";
+          };
+
+          slot.appendChild(img);
+          slot.appendChild(cap);
+          photoGrid.appendChild(slot);
+        });
+
+        /* Focus Tags */
+        const focusEl = document.getElementById("lp-focus-tags");
+        focusEl.innerHTML = "";
+        data.focusTags.forEach((tag) => {
+          const span = document.createElement("span");
+          span.textContent = tag;
+          focusEl.appendChild(span);
+        });
+
+        cards.forEach((btn) => {
+          btn.classList.toggle("is-active", btn.dataset.stage === key);
+        });
+
+        drawer.classList.add("is-open");
+        drawer.setAttribute("aria-hidden", "false");
+      }
 
       function closeDrawer() {
         drawer.classList.remove("is-open");
@@ -393,6 +538,7 @@ const stages = {
       closeBtn.addEventListener("click", closeDrawer);
 
       document.addEventListener("click", (e) => {
+        if (lightbox.classList.contains("is-open")) return;
         if (
           drawer.classList.contains("is-open") &&
           !drawer.contains(e.target) &&
@@ -403,11 +549,75 @@ const stages = {
       });
 
       document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && drawer.classList.contains("is-open")) {
-          closeDrawer();
+        if (e.key === "Escape") {
+          if (lightbox.classList.contains("is-open")) {
+            closeLightbox();
+          } else if (drawer.classList.contains("is-open")) {
+            closeDrawer();
+          }
         }
       });
 
+      /* 4. Glowing Scroll Progress Bar */
+      const progressBar = document.getElementById("scroll-progress");
+      function updateScrollProgress() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        progressBar.style.width = percent + "%";
+      }
+      window.addEventListener("scroll", updateScrollProgress, { passive: true });
+      updateScrollProgress();
+
+      /* 5. Cyan Cursor Spotlight Glow on Cards */
+      document.querySelectorAll(".telemetry-card").forEach((card) => {
+        card.addEventListener("mousemove", (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty("--mouse-x", x + "px");
+          card.style.setProperty("--mouse-y", y + "px");
+        });
+      });
+
+      /* 6. Hero Typing Effect */
+      const typingEl = document.getElementById("typing-role");
+      const phrases = [
+        "Student in Universiti Teknologi Malaysia",
+        "Aspiring Data Engineer",
+        "C++ & GitHub Builder",
+        "PASUM & SMK Bandar Seri Alam Alumna"
+      ];
+      let phraseIdx = 0;
+      let charIdx = phrases[0].length;
+      let isDeleting = true;
+
+      function typeLoop() {
+        const current = phrases[phraseIdx];
+        if (isDeleting) {
+          charIdx--;
+          typingEl.textContent = current.substring(0, charIdx);
+          if (charIdx === 0) {
+            isDeleting = false;
+            phraseIdx = (phraseIdx + 1) % phrases.length;
+            setTimeout(typeLoop, 380);
+            return;
+          }
+          setTimeout(typeLoop, 28);
+        } else {
+          charIdx++;
+          typingEl.textContent = current.substring(0, charIdx);
+          if (charIdx === current.length) {
+            isDeleting = true;
+            setTimeout(typeLoop, 2200);
+            return;
+          }
+          setTimeout(typeLoop, 52);
+        }
+      }
+      setTimeout(typeLoop, 2200);
+
+      /* 7. Scroll Reveal Animations */
       const revealEls = document.querySelectorAll(".reveal");
       if (!("IntersectionObserver" in window)) {
         revealEls.forEach((el) => el.classList.add("is-visible"));
