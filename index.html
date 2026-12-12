@@ -12,7 +12,18 @@
 
   <!-- Glowing Scroll Progress Bar -->
   <div id="scroll-progress" class="scroll-progress"></div>
-
+  
+<!-- Full-Page Cosmic Backdrop (Constellation Canvas + Stars + Nebula Orbs + Orbital Rings) -->
+  <canvas id="constellation-canvas" aria-hidden="true"></canvas>
+  <div class="cosmic-backdrop" aria-hidden="true">
+    <div class="global-stars"></div>
+    <div class="nebula-orb orb-1"></div>
+    <div class="nebula-orb orb-2"></div>
+    <div class="nebula-orb orb-3"></div>
+    <div class="orbital-ring ring-1"></div>
+    <div class="orbital-ring ring-2"></div>
+  </div>
+  
   <!-- Navigation Bar -->
   <nav class="navbar">
     <div class="logo">
@@ -62,7 +73,7 @@
 
   <!-- 1. About Me -->
   <section id="about" class="section">
-    <div class="section-header reveal">
+    <div class="section-header reveal" data-num="01">
       <h2 class="section-title">About Me</h2>
     </div>
     <div class="telemetry-card about-box reveal reveal-delay-1">
@@ -77,11 +88,38 @@
         With hard work and pure determination, I am hoping to graduate with an excellent results and becoming a professional data engineer in the near future.
       </p>
     </div>
+    <!-- Profile Portrait HUD Frame -->
+    <div class="profile-hud-wrapper reveal reveal-delay-2">
+      <div class="profile-hud-orbit" aria-hidden="true"></div>
+      <span class="profile-hud-tag">[ ID // IZZEAN-07 ]</span>
+
+      <button type="button" id="profile-hud-trigger" class="profile-hud-frame" aria-label="Scan and enlarge profile photo">
+        <span class="hud-corner tl" aria-hidden="true"></span>
+        <span class="hud-corner tr" aria-hidden="true"></span>
+        <span class="hud-corner bl" aria-hidden="true"></span>
+        <span class="hud-corner br" aria-hidden="true"></span>
+
+        <div id="profile-photo-slot" class="profile-photo-slot">
+          <div class="hud-scan-beam" aria-hidden="true"></div>
+          <img
+            id="profile-hud-img"
+            src="images/profile.jpg"
+            alt="Izzean Zulaikha"
+            onerror="this.parentElement.innerHTML='<div class=\'profile-placeholder\'><i class=\'fa-solid fa-user-astronaut\'></i><span>Upload images/profile.jpg</span></div>';"
+          />
+        </div>
+      </button>
+
+      <div class="profile-hud-status">
+        <span class="status-dot"></span>
+        <span id="profile-status-text">STATUS: ACTIVE • CLICK TO SCAN</span>
+      </div>
+    </div>
   </section>
 
   <!-- 2. My Education (3-Stage: Compact -> Netflix Hover Preview -> Storytelling Right Drawer) -->
   <section id="learning" class="section bg-alt">
-    <div class="section-header reveal">
+    <div class="section-header reveal" data-num="02">
       <h2 class="section-title">My Education</h2>
       <p class="section-hint">Hover to preview details • Click any stage to open photos, takeaways & milestones.</p>
     </div>
@@ -201,7 +239,7 @@
 
   <!-- 3. My Projects (2 Cards: Industry Talk 1 & 2 with Netflix Hover Preview) -->
   <section id="projects" class="section">
-    <div class="section-header reveal">
+    <div class="section-header reveal" data-num="03">
       <h2 class="section-title">My Projects</h2>
       <p class="section-hint">Hover to preview • Click to open full talk page.</p>
     </div>
@@ -249,7 +287,7 @@
 
   <!-- 4. Tools -->
   <section id="tools" class="section bg-alt">
-    <div class="section-header reveal">
+    <div class="section-header reveal" data-num="04">
       <h2 class="section-title">Tools</h2>
     </div>
     <div class="tools-grid">
@@ -261,7 +299,7 @@
 
   <!-- 5. Connect With Me -->
   <section id="connect" class="section">
-    <div class="section-header reveal">
+    <div class="section-header reveal" data-num="04">
       <h2 class="section-title">Connect With Me</h2>
     </div>
     <div class="connect-grid">
@@ -640,6 +678,119 @@
       );
 
       revealEls.forEach((el) => observer.observe(el));
+   /* 8. Interactive Constellation & Node Network */
+      const canvas = document.getElementById("constellation-canvas");
+      if (canvas) {
+        const ctx = canvas.getContext("2d");
+        let width = (canvas.width = window.innerWidth);
+        let height = (canvas.height = window.innerHeight);
+        const mouse = { x: null, y: null };
+
+        window.addEventListener("resize", () => {
+          width = canvas.width = window.innerWidth;
+          height = canvas.height = window.innerHeight;
+        });
+
+        window.addEventListener("mousemove", (e) => {
+          mouse.x = e.clientX;
+          mouse.y = e.clientY;
+        }, { passive: true });
+
+        window.addEventListener("mouseleave", () => {
+          mouse.x = null;
+          mouse.y = null;
+        });
+
+        const nodeCount = width < 768 ? 32 : 62;
+        const nodes = Array.from({ length: nodeCount }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          r: Math.random() * 1.6 + 0.8
+        }));
+
+        function drawNetwork() {
+          ctx.clearRect(0, 0, width, height);
+
+          for (let i = 0; i < nodes.length; i++) {
+            const a = nodes[i];
+            a.x += a.vx;
+            a.y += a.vy;
+
+            if (a.x < 0 || a.x > width) a.vx *= -1;
+            if (a.y < 0 || a.y > height) a.vy *= -1;
+
+            ctx.beginPath();
+            ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(125, 211, 252, 0.55)";
+            ctx.fill();
+
+            for (let j = i + 1; j < nodes.length; j++) {
+              const b = nodes[j];
+              const dx = a.x - b.x;
+              const dy = a.y - b.y;
+              const dist = Math.hypot(dx, dy);
+              if (dist < 135) {
+                ctx.beginPath();
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(b.x, b.y);
+                ctx.strokeStyle = "rgba(56, 189, 248," + (1 - dist / 135) * 0.18 + ")";
+                ctx.lineWidth = 0.8;
+                ctx.stroke();
+              }
+            }
+
+            if (mouse.x !== null && mouse.y !== null) {
+              const mdx = a.x - mouse.x;
+              const mdy = a.y - mouse.y;
+              const mDist = Math.hypot(mdx, mdy);
+              if (mDist < 165) {
+                ctx.beginPath();
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(mouse.x, mouse.y);
+                ctx.strokeStyle = "rgba(56, 189, 248," + (1 - mDist / 165) * 0.32 + ")";
+                ctx.lineWidth = 1;
+                ctx.stroke();
+              }
+            }
+          }
+          requestAnimationFrame(drawNetwork);
+        }
+
+        drawNetwork();
+      } 
+    /* 9. Profile HUD Photo Biometric Scan + Lightbox */
+      const hudTrigger = document.getElementById("profile-hud-trigger");
+      const hudStatusText = document.getElementById("profile-status-text");
+      let isHudScanning = false;
+
+      if (hudTrigger) {
+        hudTrigger.addEventListener("click", () => {
+          if (isHudScanning) return;
+          isHudScanning = true;
+
+          hudTrigger.classList.remove("is-scanning");
+          void hudTrigger.offsetWidth;
+          hudTrigger.classList.add("is-scanning");
+          hudStatusText.textContent = "SCANNING BIOMETRICS...";
+
+          setTimeout(() => {
+            hudTrigger.classList.remove("is-scanning");
+            hudStatusText.textContent = "IDENTITY VERIFIED • IZZEAN-07";
+            isHudScanning = false;
+
+            const profileImg = document.getElementById("profile-hud-img");
+            if (profileImg && profileImg.complete && profileImg.naturalWidth > 0) {
+              openLightbox(
+                profileImg.src,
+                profileImg.alt,
+                "Izzean Zulaikha • Bachelor of Computer Science (Data Engineering)"
+              );
+            }
+          }, 680);
+        });
+      }
     })();
   </script>
 </body>
