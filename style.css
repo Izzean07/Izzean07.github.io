@@ -23,9 +23,106 @@ html {
 
 body {
   background-color: var(--bg-void);
+  background-image: radial-gradient(rgba(56, 189, 248, 0.11) 1px, transparent 1px);
+  background-size: 28px 28px;
   color: var(--text-light);
   line-height: 1.65;
   overflow-x: hidden;
+}
+
+/* Fixed Constellation Canvas & Cosmic Backdrop */
+#constellation-canvas,
+.cosmic-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.global-stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 7% 14%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.5px 1.5px at 22% 38%, rgba(125, 211, 252, 0.65), transparent),
+    radial-gradient(1px 1px at 39% 19%, rgba(255, 255, 255, 0.55), transparent),
+    radial-gradient(2px 2px at 61% 27%, rgba(56, 189, 248, 0.6), transparent),
+    radial-gradient(1.5px 1.5px at 78% 12%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.5px 1.5px at 92% 44%, rgba(186, 230, 253, 0.6), transparent),
+    radial-gradient(1.5px 1.5px at 14% 68%, rgba(56, 189, 248, 0.55), transparent),
+    radial-gradient(2px 2px at 48% 79%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1.5px 1.5px at 73% 66%, rgba(125, 211, 252, 0.65), transparent),
+    radial-gradient(1.5px 1.5px at 87% 88%, rgba(255, 255, 255, 0.6), transparent);
+  animation: twinkle 5s ease-in-out infinite alternate;
+}
+
+/* Drifting Nebula Orbs */
+.nebula-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(115px);
+  opacity: 0.24;
+}
+
+.orb-1 {
+  width: 440px;
+  height: 440px;
+  background: #2563eb;
+  top: 12%;
+  left: -120px;
+  animation: driftOrb 18s ease-in-out infinite alternate;
+}
+
+.orb-2 {
+  width: 380px;
+  height: 380px;
+  background: #0284c7;
+  top: 52%;
+  right: -100px;
+  animation: driftOrb 22s ease-in-out 2s infinite alternate-reverse;
+}
+
+.orb-3 {
+  width: 420px;
+  height: 420px;
+  background: #1d4ed8;
+  bottom: -110px;
+  left: 28%;
+  animation: driftOrb 25s ease-in-out 4s infinite alternate;
+}
+
+@keyframes driftOrb {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(45px, -35px) scale(1.1); }
+}
+
+/* Slow-Rotating Orbital Rings */
+.orbital-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px dashed rgba(56, 189, 248, 0.14);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.ring-1 {
+  width: 680px;
+  height: 680px;
+  animation: spinOrbit 55s linear infinite;
+}
+
+.ring-2 {
+  width: 1020px;
+  height: 1020px;
+  border-style: solid;
+  border-color: rgba(37, 99, 235, 0.12);
+  animation: spinOrbit 85s linear infinite reverse;
+}
+
+@keyframes spinOrbit {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
 }
 
 /* Glowing Scroll Progress Bar */
@@ -277,17 +374,51 @@ body {
 }
 
 /* Sections */
+.hero-galaxy,
+.section,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
 .section {
   padding: 85px 8%;
 }
 
 .bg-alt {
-  background: var(--bg-surface);
+  background-color: rgba(7, 13, 31, 0.68);
+  background-image: radial-gradient(rgba(56, 189, 248, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border-top: 1px solid rgba(56, 189, 248, 0.12);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.12);
 }
 
 .section-header {
+  position: relative;
   text-align: center;
   margin-bottom: 45px;
+}
+
+.section-header[data-num]::before {
+  content: attr(data-num);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -54%);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(4.2rem, 9vw, 6.5rem);
+  font-weight: 800;
+  letter-spacing: 4px;
+  color: rgba(56, 189, 248, 0.06);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.section-title,
+.section-hint {
+  position: relative;
+  z-index: 1;
 }
 
 .section-title {
@@ -461,6 +592,214 @@ body {
 
 .about-box p:last-child {
   margin-bottom: 0;
+}
+
+/* Profile Portrait HUD Frame Below About Me */
+.profile-hud-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 46px auto 0;
+  max-width: 340px;
+}
+
+.profile-hud-orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  border: 1px dashed rgba(56, 189, 248, 0.28);
+  box-shadow: inset 0 0 28px rgba(37, 99, 235, 0.14);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: spinOrbit 32s linear infinite;
+}
+
+.profile-hud-tag {
+  position: relative;
+  z-index: 2;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--cyan-accent);
+  background: rgba(3, 7, 18, 0.92);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  padding: 3px 12px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+
+.profile-hud-frame {
+  position: relative;
+  z-index: 2;
+  width: 224px;
+  height: 244px;
+  padding: 8px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.profile-hud-frame:hover {
+  transform: translateY(-4px) scale(1.03);
+}
+
+/* Shockwave Pulse Ring on Click */
+.profile-hud-frame::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 2px solid var(--cyan-accent);
+  border-radius: 16px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.profile-hud-frame.is-scanning {
+  transform: scale(1.05);
+}
+
+.profile-hud-frame.is-scanning::after {
+  animation: hudShockwave 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes hudShockwave {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.24);
+  }
+}
+
+/* Glowing Corner Brackets */
+.hud-corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-color: var(--cyan-accent);
+  border-style: solid;
+  pointer-events: none;
+  transition: all 0.28s ease;
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.55));
+}
+
+.hud-corner.tl { top: 0; left: 0; border-width: 2px 0 0 2px; }
+.hud-corner.tr { top: 0; right: 0; border-width: 2px 2px 0 0; }
+.hud-corner.bl { bottom: 0; left: 0; border-width: 0 0 2px 2px; }
+.hud-corner.br { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
+
+.profile-hud-frame:hover .hud-corner {
+  width: 28px;
+  height: 28px;
+}
+
+/* Chamfered Inner Photo Container */
+.profile-photo-slot {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(160deg, rgba(14, 30, 74, 0.95), rgba(4, 9, 23, 0.98));
+  clip-path: polygon(
+    18px 0,
+    calc(100% - 18px) 0,
+    100% 18px,
+    100% calc(100% - 18px),
+    calc(100% - 18px) 100%,
+    18px 100%,
+    0 calc(100% - 18px),
+    0 18px
+  );
+  box-shadow: inset 0 0 0 1.5px rgba(56, 189, 248, 0.65);
+}
+
+.profile-photo-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Biometric Laser Scan Line */
+.hud-scan-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -15%;
+  height: 28%;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(56, 189, 248, 0.35),
+    rgba(125, 211, 252, 0.95)
+  );
+  border-bottom: 2px solid #e0f2fe;
+  box-shadow: 0 4px 16px rgba(56, 189, 248, 0.85);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.profile-hud-frame.is-scanning .hud-scan-beam {
+  opacity: 1;
+  animation: biometricSweep 0.65s ease-in-out forwards;
+}
+
+@keyframes biometricSweep {
+  0% { top: -20%; }
+  100% { top: 105%; }
+}
+
+.profile-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--text-dim);
+  font-size: 0.78rem;
+  padding: 14px;
+  text-align: center;
+}
+
+.profile-placeholder i {
+  font-size: 2.2rem;
+  color: var(--cyan-accent);
+}
+
+.profile-hud-status {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 5px 14px;
+  border-radius: 20px;
+  background: rgba(7, 15, 36, 0.9);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 1px;
+  color: #e0f2fe;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22d3ee;
+  box-shadow: 0 0 8px #22d3ee;
 }
 
 /* Education / Learning Journey Cards */
