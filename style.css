@@ -179,7 +179,7 @@ body {
 
 .hero-content h1 span {
   color: var(--cyan-accent);
-  text-shadow: 0 0 24px rgba(56, 189, 248, 0.45);
+  text-shadow: 0 0 10px rgba(56, 189, 248, 0.25);
 }
 
 .hero-sub {
@@ -257,12 +257,12 @@ body {
 .btn-primary {
   background: linear-gradient(135deg, var(--blue-core), var(--cyan-accent));
   color: #030712;
-  box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.22);
 }
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 0 28px rgba(56, 189, 248, 0.65);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.4);
 }
 
 .btn-secondary {
@@ -321,8 +321,8 @@ body {
   position: absolute;
   inset: 0;
   background: radial-gradient(
-    320px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-    rgba(56, 189, 248, 0.14),
+    140px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(56, 189, 248, 0.12),
     transparent 70%
   );
   opacity: 0;
@@ -404,8 +404,8 @@ body {
   transition-delay: 0s;
   background: linear-gradient(165deg, rgba(14, 30, 74, 0.98), rgba(6, 14, 34, 0.99));
   border-color: var(--cyan-accent);
-  box-shadow: 0 22px 48px rgba(2, 132, 199, 0.45),
-              0 0 0 1px rgba(56, 189, 248, 0.6);
+  box-shadow: 0 12px 24px rgba(2, 132, 199, 0.28),
+              0 0 0 1px rgba(56, 189, 248, 0.45);
 }
 
 .card-hover-detail {
