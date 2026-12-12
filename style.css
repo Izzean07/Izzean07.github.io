@@ -594,19 +594,19 @@ footer {
   margin-bottom: 0;
 }
 
-/* Profile Portrait HUD Frame Below About Me */
+/* Profile Portrait HUD Frame, Social Buttons & Hero UTM Logo */
 .profile-hud-wrapper {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin: 46px auto 0;
+  margin: 10px auto 38px;
   max-width: 340px;
 }
 
 .profile-hud-orbit {
   position: absolute;
-  top: 50%;
+  top: 44%;
   left: 50%;
   width: 300px;
   height: 300px;
@@ -800,6 +800,72 @@ footer {
   border-radius: 50%;
   background: #22d3ee;
   box-shadow: 0 0 8px #22d3ee;
+}
+
+/* GitHub & LinkedIn Buttons Below Profile Photo */
+.profile-social-links {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.hud-social-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 8px;
+  background: rgba(7, 15, 36, 0.9);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #e0f2fe;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.hud-social-btn i {
+  color: var(--cyan-accent);
+  font-size: 1rem;
+}
+
+.hud-social-btn:hover {
+  background: rgba(56, 189, 248, 0.16);
+  border-color: var(--cyan-accent);
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.35);
+  transform: translateY(-2px);
+}
+
+/* Hero Bordered UTM Logo Badge */
+.hero-utm-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 22px;
+  border-radius: 12px;
+  border: 1.5px solid var(--cyan-accent);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+  text-decoration: none;
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.hero-utm-badge:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 28px rgba(56, 189, 248, 0.6);
+}
+
+.hero-utm-logo {
+  height: 52px;
+  width: auto;
+  object-fit: contain;
+  display: block;
 }
 
 /* Education / Learning Journey Cards */
