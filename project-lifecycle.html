@@ -3,10 +3,63 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Data Lifecycle Video | Izzean Zulaikha</title>
+  <title>The Data Engineering Lifecycle | Izzean Zulaikha</title>
   <link rel="stylesheet" href="style.css?v=12" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    .chapter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .chapter-chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(6, 13, 31, 0.82);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #cbd5e1;
+      font-family: "Space Grotesk", "Poppins", sans-serif;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+    .chapter-chip strong {
+      color: #38bdf8;
+      margin-right: 4px;
+    }
+    .chapter-chip:hover,
+    .chapter-chip.is-playing {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.18);
+      color: #ffffff;
+    }
+    .undercurrent-banner {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px dashed rgba(56, 189, 248, 0.4);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+    .undercurrent-banner span strong {
+      color: #38bdf8;
+    }
+    .ref-list {
+      margin: 10px 0 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+  </style>
 </head>
 <body>
 
@@ -34,93 +87,115 @@
 
   <main class="section subpage-main">
     <div class="section-header" data-num="03">
-      <h1 class="section-title">Data Lifecycle Video</h1>
-      <p class="section-hint">SCST1133 Artifact 03 • Themes: Data Lifecycle, Acquisition, Governance &amp; Ethics</p>
+      <h1 class="section-title">The Data Engineering Lifecycle</h1>
+      <p class="section-hint">SCST1133 Artifact 03 • Section 04 Group 4 (S04-G4) • Amazon Case Study</p>
     </div>
 
     <!-- YouTube Video Evidence Card (Requirement C) -->
     <div class="telemetry-card tilt-card">
       <div class="card-top-bar">
-        <span>ARTIFACT EVIDENCE // YOUTUBE VIDEO</span>
-        <span>SCST1133</span>
+        <span>ARTIFACT EVIDENCE // S04-G4 VIDEO</span>
+        <span>CASE STUDY: AMAZON</span>
       </div>
-      <h3>End-to-End Data Lifecycle Walkthrough</h3>
+      <h3>SCST1133 | The Data Engineering Lifecycle</h3>
       <p style="margin-bottom: 16px;">
-        This video demonstrates how raw data travels across the complete data engineering lifecycle—from initial collection and validation to storage, analytical processing, governance, and ethical archival.
+        Produced by <strong>Section 04 – Group 4</strong>, this video applies Joe Reis and Matt Housley’s <em>Fundamentals of Data Engineering</em> lifecycle framework to a real-world <strong>Amazon case study</strong>—tracing how customer recommendations, warehouse robotics navigation, and middle-mile logistics rely on Generation, Storage, Ingestion, Transformation, Serving, and core Undercurrents (Security &amp; Orchestration).
       </p>
 
-      <!-- EDIT YOUTUBE LINK HERE: Replace YOUR_VIDEO_ID with your 11-character YouTube video ID -->
+      <!-- Embedded YouTube Video -->
       <div class="video-embed-frame">
         <iframe
+          id="lifecycle-yt-player"
           src="https://www.youtube.com/embed/5VD28FKk4vI"
-          title="SCST1133 Data Lifecycle Video"
+          title="SCST1133 | The Data Engineering Lifecycle | S04-G4"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowfullscreen>
         </iframe>
       </div>
+
+      <!-- Interactive Chapter Jump Bar -->
+      <div class="chapter-bar" aria-label="Jump to video chapter">
+        <button type="button" class="chapter-chip is-playing" data-sec="0"><strong>0:00</strong> Introduction</button>
+        <button type="button" class="chapter-chip" data-sec="15"><strong>0:15</strong> Amazon Case Study</button>
+        <button type="button" class="chapter-chip" data-sec="54"><strong>0:54</strong> Generation</button>
+        <button type="button" class="chapter-chip" data-sec="87"><strong>1:27</strong> Storage</button>
+        <button type="button" class="chapter-chip" data-sec="113"><strong>1:53</strong> Ingestion</button>
+        <button type="button" class="chapter-chip" data-sec="144"><strong>2:24</strong> Transformation</button>
+        <button type="button" class="chapter-chip" data-sec="169"><strong>2:49</strong> Serving</button>
+        <button type="button" class="chapter-chip" data-sec="220"><strong>3:40</strong> Undercurrents</button>
+        <button type="button" class="chapter-chip" data-sec="270"><strong>4:30</strong> Conclusion &amp; Credits</button>
+      </div>
     </div>
 
-    <!-- Interactive 5-Stage Data Pipeline Simulator -->
+    <!-- Interactive 5-Stage Data Engineering Lifecycle Simulator -->
     <div class="telemetry-card tilt-card" style="margin-top: 26px;">
       <div class="card-top-bar">
-        <span>INTERACTIVE 5-STAGE PIPELINE SIMULATOR</span>
+        <span>INTERACTIVE LIFECYCLE SIMULATOR // REIS &amp; HOUSLEY FRAMEWORK</span>
         <span>CLICK ANY STAGE</span>
       </div>
-      <h3>Trace a Record Through the Data Lifecycle</h3>
+      <h3>Trace Amazon’s Data Flow Across the 5 Lifecycle Stages</h3>
 
       <div class="pipeline-track" id="lc-track">
         <button type="button" class="pipeline-node is-active" data-step="0">
-          <span class="p-num">01</span>
-          <strong>Acquisition</strong>
+          <span class="p-num">01 • 0:54</span>
+          <strong>Generation</strong>
         </button>
         <span class="pipeline-connector is-active"></span>
         <button type="button" class="pipeline-node" data-step="1">
-          <span class="p-num">02</span>
+          <span class="p-num">02 • 1:27</span>
           <strong>Storage</strong>
         </button>
         <span class="pipeline-connector"></span>
         <button type="button" class="pipeline-node" data-step="2">
-          <span class="p-num">03</span>
-          <strong>Processing</strong>
+          <span class="p-num">03 • 1:53</span>
+          <strong>Ingestion</strong>
         </button>
         <span class="pipeline-connector"></span>
         <button type="button" class="pipeline-node" data-step="3">
-          <span class="p-num">04</span>
-          <strong>Analysis</strong>
+          <span class="p-num">04 • 2:24</span>
+          <strong>Transformation</strong>
         </button>
         <span class="pipeline-connector"></span>
         <button type="button" class="pipeline-node" data-step="4">
-          <span class="p-num">05</span>
-          <strong>Governance &amp; Archival</strong>
+          <span class="p-num">05 • 2:49</span>
+          <strong>Serving</strong>
         </button>
       </div>
 
       <div class="pipeline-inspector" id="lc-inspector">
         <div class="inspector-header">
-          <span id="lc-badge">STAGE 01 // DATA ACQUISITION &amp; INGESTION</span>
-          <span id="lc-packet-tag">PACKET STATE: CAPTURED AT SOURCE</span>
+          <span id="lc-badge">STAGE 01 // GENERATION (0:54)</span>
+          <span id="lc-packet-tag">SYSTEM: SOURCE SYSTEMS &amp; SENSORS</span>
         </div>
-        <p id="lc-desc">Raw event data is captured from user forms, sensors, or transactions. Initial schema checks verify that required fields exist before data enters the pipeline.</p>
+        <p id="lc-desc">
+          Source systems continuously produce raw events—such as customer clicks and purchase history for recommendations, fulfillment-center robot telemetry, and middle-mile shipping scans.
+        </p>
         <div class="packet-code-box" id="lc-sample">
-          { "event_id": "UTM-104", "source": "web_checkin", "raw_phone": "016-7039214", "status": "INGESTED" }
+          { "source": "amazon_fulfillment_bot_09", "event": "aisle_congestion_ping", "raw_delay": "1400ms", "stage": "GENERATION" }
         </div>
+      </div>
+
+      <!-- Undercurrents Bar (3:40 in video) -->
+      <div class="undercurrent-banner">
+        <span><i class="fa-solid fa-shield-halved"></i> <strong>Undercurrents (3:40):</strong> Security &amp; Orchestration run continuously underneath all 5 stages—encrypting customer records, managing access control, and scheduling automated workflows.</span>
+        <button type="button" class="chapter-chip" data-sec="220"><i class="fa-solid fa-play"></i> Jump to 3:40</button>
       </div>
     </div>
 
-    <!-- Interactive "Raw vs. Governed" Data Toggle Switch -->
+    <!-- Interactive "Raw Stream vs. Transformed & Governed" Toggle Switch -->
     <div class="telemetry-card tilt-card" style="margin-top: 26px;">
       <div class="card-top-bar">
-        <span>DATA QUALITY &amp; ETHICS INSPECTOR</span>
-        <span id="gov-mode-status" class="mode-badge is-raw">MODE: RAW INGESTION</span>
+        <span>TRANSFORMATION &amp; SECURITY INSPECTOR</span>
+        <span id="gov-mode-status" class="mode-badge is-raw">MODE: RAW INGESTED STREAM</span>
       </div>
       <div class="toggle-header-row">
         <div>
-          <h3>Raw vs. Cleaned &amp; Governed Data</h3>
-          <p>Toggle the switch to see how data cleaning and ethical governance protect privacy and improve accuracy.</p>
+          <h3>Raw Stream vs. Transformed &amp; Secured Data</h3>
+          <p>Toggle the switch to simulate how Ingestion &amp; Transformation standardize operational streams while Security protects customer PII.</p>
         </div>
         <button type="button" id="gov-toggle-btn" class="hud-switch-btn">
-          <i class="fa-solid fa-shield-halved"></i>
-          <span>Apply Cleaning &amp; Governance</span>
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <span>Apply Transformation &amp; Security</span>
         </button>
       </div>
 
@@ -128,34 +203,34 @@
         <table class="hud-data-table" id="gov-table">
           <thead>
             <tr>
-              <th>User ID</th>
-              <th>Submitted Date</th>
-              <th>Contact (PII)</th>
-              <th>Score / Metric</th>
-              <th>Governance Check</th>
+              <th>Stream Domain</th>
+              <th>Event Timestamp</th>
+              <th>Identifier / PII</th>
+              <th>Raw Payload</th>
+              <th>Lifecycle Status</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>STU-01</td>
-              <td class="cell-var" data-raw="13/12/2026" data-clean="2026-12-13">13/12/2026</td>
-              <td class="cell-var" data-raw="016-7039214" data-clean="016-XXX-XXXX (Masked)">016-7039214</td>
-              <td class="cell-var" data-raw="92" data-clean="92.0">92</td>
-              <td class="cell-status" data-raw="EXPOSED PII" data-clean="PDPA MASKED • VALID">EXPOSED PII</td>
+              <td>Recommendation Clickstream</td>
+              <td class="cell-var" data-raw="30/11/26 08:12pm" data-clean="2026-11-30T20:12:00Z">30/11/26 08:12pm</td>
+              <td class="cell-var" data-raw="cust_email: ali@mail.com" data-clean="HASH_9F82A1 (Anonymized)">cust_email: ali@mail.com</td>
+              <td class="cell-var" data-raw="cat: electronics // dup" data-clean="category_id: ELEC-04">cat: electronics // dup</td>
+              <td class="cell-status" data-raw="UNMASKED PII • DUPLICATE" data-clean="TRANSFORMED • SERVING READY">UNMASKED PII • DUPLICATE</td>
             </tr>
             <tr>
-              <td>STU-02</td>
-              <td class="cell-var" data-raw="Dec 13, 26" data-clean="2026-12-13">Dec 13, 26</td>
-              <td class="cell-var" data-raw="012-8841920" data-clean="012-XXX-XXXX (Masked)">012-8841920</td>
-              <td class="cell-var" data-raw="N/A" data-clean="NULL (Flagged)">N/A</td>
-              <td class="cell-status" data-raw="INCONSISTENT DATE" data-clean="STANDARDIZED • VALID">INCONSISTENT DATE</td>
+              <td>Warehouse Robotics</td>
+              <td class="cell-var" data-raw="2026.11.30 20:14" data-clean="2026-11-30T20:14:00Z">2026.11.30 20:14</td>
+              <td class="cell-var" data-raw="bot_zone_3" data-clean="FC-MY01-BOT-03">bot_zone_3</td>
+              <td class="cell-var" data-raw="queue: high / NaN" data-clean="congestion_index: 0.82">queue: high / NaN</td>
+              <td class="cell-status" data-raw="INCONSISTENT SCHEMA" data-clean="NORMALIZED • KINESIS OK">INCONSISTENT SCHEMA</td>
             </tr>
             <tr>
-              <td>STU-03</td>
-              <td class="cell-var" data-raw="2026/12/13" data-clean="2026-12-13">2026/12/13</td>
-              <td class="cell-var" data-raw="019-5510432" data-clean="019-XXX-XXXX (Masked)">019-5510432</td>
-              <td class="cell-var" data-raw="88" data-clean="88.0">88</td>
-              <td class="cell-status" data-raw="UNTRACKED LINEAGE" data-clean="LINEAGE LOGGED • VALID">UNTRACKED LINEAGE</td>
+              <td>Middle-Mile Network</td>
+              <td class="cell-var" data-raw="Nov 30 2026 8:19" data-clean="2026-11-30T20:19:00Z">Nov 30 2026 8:19</td>
+              <td class="cell-var" data-raw="hub_kl_02" data-clean="HUB-KUL-02">hub_kl_02</td>
+              <td class="cell-var" data-raw="eta_var: +18 mins" data-clean="eta_delta_sec: 1080">eta_var: +18 mins</td>
+              <td class="cell-status" data-raw="UNORCHESTRATED" data-clean="ORCHESTRATED • AUDITED">UNORCHESTRATED</td>
             </tr>
           </tbody>
         </table>
@@ -180,13 +255,28 @@
       <div class="hud-terminal-screen">
         <div class="terminal-meta">
           <span id="ref-lens-code">LENS 01 // WHAT I LEARNED</span>
-          <span id="ref-clo-tag" class="clo-pill">CLO3 • Data Lifecycle &amp; Governance</span>
+          <span id="ref-clo-tag" class="clo-pill">CLO3 • Data Engineering Lifecycle &amp; Undercurrents</span>
         </div>
-        <h4 id="ref-lens-title">The Data Lifecycle is a Continuous Feedback Loop</h4>
+        <h4 id="ref-lens-title">How Lifecycle Stages &amp; Undercurrents Power Enterprise Scale</h4>
         <p id="ref-lens-body">
-          Producing this video reinforced that data engineering is not a one-time script—decisions made during data acquisition directly determine downstream data quality, analytical accuracy, and privacy compliance. Explaining each phase on video also tested my true understanding of how the stages depend on one another.
+          Working on this group video with Section 04 Group 4 taught me that data engineering is far more than moving files from one database to another. Studying Reis and Housley’s lifecycle alongside Amazon’s real-world recommendation, warehouse robotics, and middle-mile systems showed how Generation, Storage, Ingestion, Transformation, and Serving only stay reliable when supported by continuous Undercurrents like Security and Orchestration.
         </p>
       </div>
+    </div>
+
+    <!-- Video References & Credits Card (Requirement F Alignment) -->
+    <div class="telemetry-card tilt-card" style="margin-top: 26px;">
+      <div class="card-top-bar">
+        <span>VIDEO REFERENCES, CREDITS &amp; AI DISCLOSURE</span>
+        <span>S04-G4</span>
+      </div>
+      <h3>Sources &amp; Media Credits for This Artifact</h3>
+      <ul class="ref-list">
+        <li><strong>Core Textbook Framework:</strong> Reis, J. &amp; Housley, M. (2022). <em>Fundamentals of Data Engineering</em>. Sebastopol, CA: O’Reilly Media.</li>
+        <li><strong>Amazon Case Study &amp; Streaming References:</strong> Amazon Science (2019, 2022, 2026) on recommendation algorithms, warehouse robot congestion navigation, and middle-mile network optimization; AWS Amazon Kinesis Data Streams documentation.</li>
+        <li><strong>Group Production Credits:</strong> Presenter videos and voice narration recorded by SCST1133 Section 04 – Group 4 members.</li>
+        <li><strong>AI Tool Disclosure:</strong> ChatGPT was used for script and slide drafting, and OpenAI image generation was used to create custom slide illustrations (Storage, Ingestion, Transformation, and Serving). All voices and presenter appearances are our own.</li>
+      </ul>
     </div>
 
     <!-- Navigation Footer -->
@@ -202,37 +292,50 @@
 
   <script>
     (function () {
-      /* 5-Stage Data Pipeline Simulator */
+      /* Interactive YouTube Chapter Jump */
+      const ytPlayer = document.getElementById("lifecycle-yt-player");
+      const chapterChips = document.querySelectorAll(".chapter-chip[data-sec]");
+      chapterChips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const sec = chip.dataset.sec;
+          chapterChips.forEach((c) => c.classList.remove("is-playing"));
+          chip.classList.add("is-playing");
+          ytPlayer.src = "https://www.youtube.com/embed/5VD28FKk4vI?start=" + sec + "&autoplay=1";
+          ytPlayer.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+      });
+
+      /* 5-Stage Data Engineering Lifecycle Simulator (Reis & Housley + Amazon Case Study) */
       const stages = [
         {
-          badge: "STAGE 01 // DATA ACQUISITION & INGESTION",
-          packet: "PACKET STATE: CAPTURED AT SOURCE",
-          desc: "Raw event data is captured from user forms, sensors, or transactions. Initial schema checks verify that required fields exist before data enters the pipeline.",
-          sample: '{ "event_id": "UTM-104", "source": "web_checkin", "raw_phone": "016-7039214", "status": "INGESTED" }'
+          badge: "STAGE 01 // GENERATION (0:54)",
+          packet: "SYSTEM: SOURCE SYSTEMS & SENSORS",
+          desc: "Source systems continuously produce raw events—such as customer clicks and purchase history for recommendations, fulfillment-center robot telemetry, and middle-mile shipping scans.",
+          sample: '{ "source": "amazon_fulfillment_bot_09", "event": "aisle_congestion_ping", "raw_delay": "1400ms", "stage": "GENERATION" }'
         },
         {
-          badge: "STAGE 02 // STORAGE & ORGANIZATION",
-          packet: "PACKET STATE: STORED IN STRUCTURED SCHEMA",
-          desc: "Validated records are written into structured databases or cloud storage with defined data types, role-based access controls, and automated backups.",
-          sample: '{ "table": "campus_events_raw", "partition": "2026-12-13", "encryption": "AES-256", "status": "STORED" }'
+          badge: "STAGE 02 // STORAGE (1:27)",
+          packet: "SYSTEM: DISTRIBUTED DATA LAKES & WAREHOUSES",
+          desc: "Generated data is durably persisted in scalable object storage, data lakes, and databases so historical and real-time operational records remain accessible across regions.",
+          sample: '{ "bucket": "s3://amazon-middle-mile-raw/2026/11/30/", "replication": "multi-AZ", "encryption": "AES-256", "stage": "STORAGE" }'
         },
         {
-          badge: "STAGE 03 // PROCESSING & CLEANING",
-          packet: "PACKET STATE: STANDARDIZED & DEDUPLICATED",
-          desc: "Anomalies, missing values, and duplicate entries are cleaned, while sensitive personal fields are masked so analytical tables remain accurate and safe.",
-          sample: '{ "event_id": "UTM-104", "timestamp": "2026-12-13T13:15:00Z", "phone_masked": "016-XXX-XXXX", "status": "CLEANED" }'
+          badge: "STAGE 03 // INGESTION (1:53)",
+          packet: "SYSTEM: AMAZON KINESIS DATA STREAMS",
+          desc: "High-throughput streaming pipelines like Amazon Kinesis Data Streams capture continuous events from warehouses, apps, and logistics hubs without losing records during peak traffic.",
+          sample: '{ "stream": "kinesis-logistics-ingest", "shard_id": "shard-004", "throughput": "12,500_events/sec", "stage": "INGESTION" }'
         },
         {
-          badge: "STAGE 04 // ANALYSIS & VISUALIZATION",
-          packet: "PACKET STATE: INSIGHTS GENERATED",
-          desc: "Clean datasets are queried and visualized into dashboards or summary metrics so stakeholders can make evidence-based decisions.",
-          sample: '{ "metric": "attendance_rate", "value": "94.2%", "dashboard": "SCST1133_Analytics", "status": "ANALYZED" }'
+          badge: "STAGE 04 // TRANSFORMATION (2:24)",
+          packet: "SYSTEM: CLEANING, NORMALIZATION & FEATURE ENGINEERING",
+          desc: "Raw streams are deduplicated, standardized into consistent schemas, enriched with routing context, and masked for privacy so machine learning models and analytics receive clean inputs.",
+          sample: '{ "bot_id": "FC-MY01-BOT-09", "congestion_score": 0.82, "pii_masked": true, "schema_valid": true, "stage": "TRANSFORMATION" }'
         },
         {
-          badge: "STAGE 05 // GOVERNANCE, ETHICS & ARCHIVAL",
-          packet: "PACKET STATE: AUDITED & ARCHIVED",
-          desc: "Data lineage is documented, retention policies are enforced, and outdated personal records are securely archived or purged in compliance with ethical and legal standards.",
-          sample: '{ "lineage_verified": true, "retention_policy": "12_MONTHS", "compliance": "PDPA_OK", "status": "GOVERNED" }'
+          badge: "STAGE 05 // SERVING (2:49)",
+          packet: "SYSTEM: RECOMMENDATIONS, ROBOTICS & ANALYTICS",
+          desc: "Transformed data delivers real-world value: powering personalized product recommendations, dynamic congestion-free robot routing, and middle-mile delivery forecasts.",
+          sample: '{ "endpoint": "reroute_planner_v4", "recommended_path": "AISLE-B12", "latency": "18ms", "stage": "SERVING" }'
         }
       ];
 
@@ -249,7 +352,7 @@
         });
       });
 
-      /* Raw vs Governed Data Toggle */
+      /* Raw Stream vs Transformed & Governed Toggle */
       const govBtn = document.getElementById("gov-toggle-btn");
       const govStatus = document.getElementById("gov-mode-status");
       const govTable = document.getElementById("gov-table");
@@ -260,8 +363,8 @@
         govTable.classList.toggle("is-clean-mode", isGoverned);
         govStatus.classList.toggle("is-raw", !isGoverned);
         govStatus.classList.toggle("is-clean", isGoverned);
-        govStatus.textContent = isGoverned ? "MODE: CLEANED & GOVERNED" : "MODE: RAW INGESTION";
-        govBtn.querySelector("span").textContent = isGoverned ? "Revert to Raw Ingestion" : "Apply Cleaning & Governance";
+        govStatus.textContent = isGoverned ? "MODE: TRANSFORMED & SECURED" : "MODE: RAW INGESTED STREAM";
+        govBtn.querySelector("span").textContent = isGoverned ? "Revert to Raw Stream" : "Apply Transformation & Security";
 
         govTable.querySelectorAll(".cell-var, .cell-status").forEach((cell) => {
           cell.textContent = isGoverned ? cell.dataset.clean : cell.dataset.raw;
@@ -272,27 +375,27 @@
       const lenses = [
         {
           code: "LENS 01 // WHAT I LEARNED",
-          clo: "CLO3 • Data Lifecycle & Governance",
-          title: "The Data Lifecycle is a Continuous Feedback Loop",
-          body: "Producing this video reinforced that data engineering is not a one-time script—decisions made during data acquisition directly determine downstream data quality, analytical accuracy, and privacy compliance. Explaining each phase on video also tested my true understanding of how the stages depend on one another."
+          clo: "CLO3 • Data Engineering Lifecycle & Undercurrents",
+          title: "How Lifecycle Stages & Undercurrents Power Enterprise Scale",
+          body: "Working on this group video with Section 04 Group 4 taught me that data engineering is far more than moving files from one database to another. Studying Reis and Housley’s lifecycle alongside Amazon’s real-world recommendation, warehouse robotics, and middle-mile systems showed how Generation, Storage, Ingestion, Transformation, and Serving only stay reliable when supported by continuous Undercurrents like Security and Orchestration."
         },
         {
           code: "LENS 02 // CHALLENGE & DECISION",
-          clo: "CLO3 • Technical Communication",
-          title: "Explaining Governance & Lineage Clearly Within a Short Runtime",
-          body: "Our main challenge was explaining concepts like data lineage and ethical governance without overcrowding slides with dense paragraphs. We decided to anchor the walkthrough around one relatable real-world scenario with clear visual transitions so viewers could follow how a single record evolves from collection to archival."
+          clo: "CLO3 • Synthesis & Visual Storytelling",
+          title: "Condensing an Enterprise Case Study into a Clear 5-Minute Walkthrough",
+          body: "Our main challenge as a group was explaining all five lifecycle stages, Undercurrents, and streaming concepts like Amazon Kinesis within a short runtime without overwhelming viewers with text. We decided to structure the script around concrete Amazon scenarios, pair our narration with custom visual diagrams for Storage, Ingestion, Transformation, and Serving, and add clear chapter timestamps."
         },
         {
           code: "LENS 03 // CONNECTION TO SCST1133 CONCEPT / CLO",
-          clo: "CLO3 • Lifecycle, Acquisition, Governance & Ethics",
-          title: "Integrating Technical Pipelines with Ethical Stewardship",
-          body: "This artifact directly applies SCST1133's Data Lifecycle, Data Acquisition, and Governance & Ethics themes—demonstrating that technical storage and analytics must always be paired with privacy protection and accountability."
+          clo: "CLO3 • Lifecycle, Acquisition, Governance & Emerging Areas",
+          title: "Bridging Textbook Theory with Real-Time Streaming & Governance",
+          body: "This artifact directly embodies SCST1133’s Data Lifecycle, Acquisition, and Governance themes—showing how high-velocity data ingestion and transformation must operate alongside strict security and orchestration undercurrents to support intelligent systems safely."
         },
         {
           code: "LENS 04 // WHAT I WOULD IMPROVE",
           clo: "CLO3 • Future Enhancement",
-          title: "Adding Live Schema Demos and Chapter Captions",
-          body: "If I were to improve this artifact, I would include a brief live screen demonstration comparing a messy raw CSV dataset against a cleaned table, along with synchronized subtitles and YouTube chapter timestamps for accessibility."
+          title: "Adding an Architecture Diagram & Closed Captions",
+          body: "If we were to expand this project further, I would include an animated end-to-end architecture diagram showing how Kinesis streams branch into both real-time serving and batch analytics, along with full closed captions for accessibility."
         }
       ];
 
