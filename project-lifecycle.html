@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Lifecycle Video | Izzean Zulaikha</title>
+  <link rel="stylesheet" href="style.css?v=12" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div id="scroll-progress" class="scroll-progress"></div>
+
+  <canvas id="constellation-canvas" aria-hidden="true"></canvas>
+  <div class="cosmic-backdrop" aria-hidden="true">
+    <div class="global-stars"></div>
+    <div class="nebula-orb orb-1"></div>
+    <div class="nebula-orb orb-2"></div>
+    <div class="nebula-orb orb-3"></div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="logo">E-PORTFOLIO</div>
+    <ul class="nav-links">
+      <li><a href="index.html#about">About Me</a></li>
+      <li><a href="index.html#scst1133-journey">SCST1133 Journey</a></li>
+      <li><a href="index.html#projects">Projects</a></li>
+      <li><a href="index.html#course-summary">Summary</a></li>
+      <li><a href="index.html#connect" class="nav-btn">Connect</a></li>
+    </ul>
+  </nav>
+
+  <main class="section subpage-main">
+    <div class="section-header" data-num="03">
+      <h1 class="section-title">Data Lifecycle Video</h1>
+      <p class="section-hint">SCST1133 Artifact 03 • Themes: Data Lifecycle, Acquisition, Governance &amp; Ethics</p>
+    </div>
+
+    <!-- YouTube Video Evidence Card (Requirement C) -->
+    <div class="telemetry-card tilt-card">
+      <div class="card-top-bar">
+        <span>ARTIFACT EVIDENCE // YOUTUBE VIDEO</span>
+        <span>SCST1133</span>
+      </div>
+      <h3>End-to-End Data Lifecycle Walkthrough</h3>
+      <p style="margin-bottom: 16px;">
+        This video demonstrates how raw data travels across the complete data engineering lifecycle—from initial collection and validation to storage, analytical processing, governance, and ethical archival.
+      </p>
+
+      <!-- EDIT YOUTUBE LINK HERE: Replace YOUR_VIDEO_ID with your 11-character YouTube video ID -->
+      <div class="video-embed-frame">
+        <iframe
+          src="https://www.youtube.com/embed/YOUR_VIDEO_ID"
+          title="SCST1133 Data Lifecycle Video"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+
+    <!-- Interactive 5-Stage Data Pipeline Simulator -->
+    <div class="telemetry-card tilt-card" style="margin-top: 26px;">
+      <div class="card-top-bar">
+        <span>INTERACTIVE 5-STAGE PIPELINE SIMULATOR</span>
+        <span>CLICK ANY STAGE</span>
+      </div>
+      <h3>Trace a Record Through the Data Lifecycle</h3>
+
+      <div class="pipeline-track" id="lc-track">
+        <button type="button" class="pipeline-node is-active" data-step="0">
+          <span class="p-num">01</span>
+          <strong>Acquisition</strong>
+        </button>
+        <span class="pipeline-connector is-active"></span>
+        <button type="button" class="pipeline-node" data-step="1">
+          <span class="p-num">02</span>
+          <strong>Storage</strong>
+        </button>
+        <span class="pipeline-connector"></span>
+        <button type="button" class="pipeline-node" data-step="2">
+          <span class="p-num">03</span>
+          <strong>Processing</strong>
+        </button>
+        <span class="pipeline-connector"></span>
+        <button type="button" class="pipeline-node" data-step="3">
+          <span class="p-num">04</span>
+          <strong>Analysis</strong>
+        </button>
+        <span class="pipeline-connector"></span>
+        <button type="button" class="pipeline-node" data-step="4">
+          <span class="p-num">05</span>
+          <strong>Governance &amp; Archival</strong>
+        </button>
+      </div>
+
+      <div class="pipeline-inspector" id="lc-inspector">
+        <div class="inspector-header">
+          <span id="lc-badge">STAGE 01 // DATA ACQUISITION &amp; INGESTION</span>
+          <span id="lc-packet-tag">PACKET STATE: CAPTURED AT SOURCE</span>
+        </div>
+        <p id="lc-desc">Raw event data is captured from user forms, sensors, or transactions. Initial schema checks verify that required fields exist before data enters the pipeline.</p>
+        <div class="packet-code-box" id="lc-sample">
+          { "event_id": "UTM-104", "source": "web_checkin", "raw_phone": "016-7039214", "status": "INGESTED" }
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive "Raw vs. Governed" Data Toggle Switch -->
+    <div class="telemetry-card tilt-card" style="margin-top: 26px;">
+      <div class="card-top-bar">
+        <span>DATA QUALITY &amp; ETHICS INSPECTOR</span>
+        <span id="gov-mode-status" class="mode-badge is-raw">MODE: RAW INGESTION</span>
+      </div>
+      <div class="toggle-header-row">
+        <div>
+          <h3>Raw vs. Cleaned &amp; Governed Data</h3>
+          <p>Toggle the switch to see how data cleaning and ethical governance protect privacy and improve accuracy.</p>
+        </div>
+        <button type="button" id="gov-toggle-btn" class="hud-switch-btn">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>Apply Cleaning &amp; Governance</span>
+        </button>
+      </div>
+
+      <div class="table-responsive">
+        <table class="hud-data-table" id="gov-table">
+          <thead>
+            <tr>
+              <th>User ID</th>
+              <th>Submitted Date</th>
+              <th>Contact (PII)</th>
+              <th>Score / Metric</th>
+              <th>Governance Check</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>STU-01</td>
+              <td class="cell-var" data-raw="13/12/2026" data-clean="2026-12-13">13/12/2026</td>
+              <td class="cell-var" data-raw="016-7039214" data-clean="016-XXX-XXXX (Masked)">016-7039214</td>
+              <td class="cell-var" data-raw="92" data-clean="92.0">92</td>
+              <td class="cell-status" data-raw="EXPOSED PII" data-clean="PDPA MASKED • VALID">EXPOSED PII</td>
+            </tr>
+            <tr>
+              <td>STU-02</td>
+              <td class="cell-var" data-raw="Dec 13, 26" data-clean="2026-12-13">Dec 13, 26</td>
+              <td class="cell-var" data-raw="012-8841920" data-clean="012-XXX-XXXX (Masked)">012-8841920</td>
+              <td class="cell-var" data-raw="N/A" data-clean="NULL (Flagged)">N/A</td>
+              <td class="cell-status" data-raw="INCONSISTENT DATE" data-clean="STANDARDIZED • VALID">INCONSISTENT DATE</td>
+            </tr>
+            <tr>
+              <td>STU-03</td>
+              <td class="cell-var" data-raw="2026/12/13" data-clean="2026-12-13">2026/12/13</td>
+              <td class="cell-var" data-raw="019-5510432" data-clean="019-XXX-XXXX (Masked)">019-5510432</td>
+              <td class="cell-var" data-raw="88" data-clean="88.0">88</td>
+              <td class="cell-status" data-raw="UNTRACKED LINEAGE" data-clean="LINEAGE LOGGED • VALID">UNTRACKED LINEAGE</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 4-Lens Tabbed HUD Reflection Terminal (Requirement D) -->
+    <div class="telemetry-card tilt-card" style="margin-top: 26px;">
+      <div class="card-top-bar">
+        <span>4-LENS REFLECTION TERMINAL</span>
+        <span>REQUIREMENT D</span>
+      </div>
+      <h3>Critical Reflection on Data Lifecycle Video</h3>
+
+      <div class="hud-tabs" role="tablist" aria-label="Reflection lenses">
+        <button type="button" class="hud-tab-btn is-active" data-lens="0" role="tab">01 // Key Learning</button>
+        <button type="button" class="hud-tab-btn" data-lens="1" role="tab">02 // Challenge &amp; Decision</button>
+        <button type="button" class="hud-tab-btn" data-lens="2" role="tab">03 // SCST1133 Concept &amp; CLO</button>
+        <button type="button" class="hud-tab-btn" data-lens="3" role="tab">04 // Future Improvement</button>
+      </div>
+
+      <div class="hud-terminal-screen">
+        <div class="terminal-meta">
+          <span id="ref-lens-code">LENS 01 // WHAT I LEARNED</span>
+          <span id="ref-clo-tag" class="clo-pill">CLO3 • Data Lifecycle &amp; Governance</span>
+        </div>
+        <h4 id="ref-lens-title">The Data Lifecycle is a Continuous Feedback Loop</h4>
+        <p id="ref-lens-body">
+          Producing this video reinforced that data engineering is not a one-time script—decisions made during data acquisition directly determine downstream data quality, analytical accuracy, and privacy compliance. Explaining each phase on video also tested my true understanding of how the stages depend on one another.
+        </p>
+      </div>
+    </div>
+
+    <!-- Navigation Footer -->
+    <div class="subpage-nav-footer">
+      <a href="project-talk2.html" class="hud-social-btn"><i class="fa-solid fa-arrow-left"></i> Previous: Industry Talk 2</a>
+      <a href="index.html#projects" class="hud-social-btn">Back to All Projects <i class="fa-solid fa-house"></i></a>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 Izzean Zulaikha • SCST1133 E-Portfolio</p>
+  </footer>
+
+  <script>
+    (function () {
+      /* 5-Stage Data Pipeline Simulator */
+      const stages = [
+        {
+          badge: "STAGE 01 // DATA ACQUISITION & INGESTION",
+          packet: "PACKET STATE: CAPTURED AT SOURCE",
+          desc: "Raw event data is captured from user forms, sensors, or transactions. Initial schema checks verify that required fields exist before data enters the pipeline.",
+          sample: '{ "event_id": "UTM-104", "source": "web_checkin", "raw_phone": "016-7039214", "status": "INGESTED" }'
+        },
+        {
+          badge: "STAGE 02 // STORAGE & ORGANIZATION",
+          packet: "PACKET STATE: STORED IN STRUCTURED SCHEMA",
+          desc: "Validated records are written into structured databases or cloud storage with defined data types, role-based access controls, and automated backups.",
+          sample: '{ "table": "campus_events_raw", "partition": "2026-12-13", "encryption": "AES-256", "status": "STORED" }'
+        },
+        {
+          badge: "STAGE 03 // PROCESSING & CLEANING",
+          packet: "PACKET STATE: STANDARDIZED & DEDUPLICATED",
+          desc: "Anomalies, missing values, and duplicate entries are cleaned, while sensitive personal fields are masked so analytical tables remain accurate and safe.",
+          sample: '{ "event_id": "UTM-104", "timestamp": "2026-12-13T13:15:00Z", "phone_masked": "016-XXX-XXXX", "status": "CLEANED" }'
+        },
+        {
+          badge: "STAGE 04 // ANALYSIS & VISUALIZATION",
+          packet: "PACKET STATE: INSIGHTS GENERATED",
+          desc: "Clean datasets are queried and visualized into dashboards or summary metrics so stakeholders can make evidence-based decisions.",
+          sample: '{ "metric": "attendance_rate", "value": "94.2%", "dashboard": "SCST1133_Analytics", "status": "ANALYZED" }'
+        },
+        {
+          badge: "STAGE 05 // GOVERNANCE, ETHICS & ARCHIVAL",
+          packet: "PACKET STATE: AUDITED & ARCHIVED",
+          desc: "Data lineage is documented, retention policies are enforced, and outdated personal records are securely archived or purged in compliance with ethical and legal standards.",
+          sample: '{ "lineage_verified": true, "retention_policy": "12_MONTHS", "compliance": "PDPA_OK", "status": "GOVERNED" }'
+        }
+      ];
+
+      const pNodes = document.querySelectorAll("#lc-track .pipeline-node");
+      const pConnectors = document.querySelectorAll("#lc-track .pipeline-connector");
+      pNodes.forEach((btn, idx) => {
+        btn.addEventListener("click", () => {
+          pNodes.forEach((n, i) => n.classList.toggle("is-active", i <= idx));
+          pConnectors.forEach((c, i) => c.classList.toggle("is-active", i < idx));
+          document.getElementById("lc-badge").textContent = stages[idx].badge;
+          document.getElementById("lc-packet-tag").textContent = stages[idx].packet;
+          document.getElementById("lc-desc").textContent = stages[idx].desc;
+          document.getElementById("lc-sample").textContent = stages[idx].sample;
+        });
+      });
+
+      /* Raw vs Governed Data Toggle */
+      const govBtn = document.getElementById("gov-toggle-btn");
+      const govStatus = document.getElementById("gov-mode-status");
+      const govTable = document.getElementById("gov-table");
+      let isGoverned = false;
+
+      govBtn.addEventListener("click", () => {
+        isGoverned = !isGoverned;
+        govTable.classList.toggle("is-clean-mode", isGoverned);
+        govStatus.classList.toggle("is-raw", !isGoverned);
+        govStatus.classList.toggle("is-clean", isGoverned);
+        govStatus.textContent = isGoverned ? "MODE: CLEANED & GOVERNED" : "MODE: RAW INGESTION";
+        govBtn.querySelector("span").textContent = isGoverned ? "Revert to Raw Ingestion" : "Apply Cleaning & Governance";
+
+        govTable.querySelectorAll(".cell-var, .cell-status").forEach((cell) => {
+          cell.textContent = isGoverned ? cell.dataset.clean : cell.dataset.raw;
+        });
+      });
+
+      /* 4-Lens Reflection Terminal */
+      const lenses = [
+        {
+          code: "LENS 01 // WHAT I LEARNED",
+          clo: "CLO3 • Data Lifecycle & Governance",
+          title: "The Data Lifecycle is a Continuous Feedback Loop",
+          body: "Producing this video reinforced that data engineering is not a one-time script—decisions made during data acquisition directly determine downstream data quality, analytical accuracy, and privacy compliance. Explaining each phase on video also tested my true understanding of how the stages depend on one another."
+        },
+        {
+          code: "LENS 02 // CHALLENGE & DECISION",
+          clo: "CLO3 • Technical Communication",
+          title: "Explaining Governance & Lineage Clearly Within a Short Runtime",
+          body: "Our main challenge was explaining concepts like data lineage and ethical governance without overcrowding slides with dense paragraphs. We decided to anchor the walkthrough around one relatable real-world scenario with clear visual transitions so viewers could follow how a single record evolves from collection to archival."
+        },
+        {
+          code: "LENS 03 // CONNECTION TO SCST1133 CONCEPT / CLO",
+          clo: "CLO3 • Lifecycle, Acquisition, Governance & Ethics",
+          title: "Integrating Technical Pipelines with Ethical Stewardship",
+          body: "This artifact directly applies SCST1133's Data Lifecycle, Data Acquisition, and Governance & Ethics themes—demonstrating that technical storage and analytics must always be paired with privacy protection and accountability."
+        },
+        {
+          code: "LENS 04 // WHAT I WOULD IMPROVE",
+          clo: "CLO3 • Future Enhancement",
+          title: "Adding Live Schema Demos and Chapter Captions",
+          body: "If I were to improve this artifact, I would include a brief live screen demonstration comparing a messy raw CSV dataset against a cleaned table, along with synchronized subtitles and YouTube chapter timestamps for accessibility."
+        }
+      ];
+
+      const tabBtns = document.querySelectorAll(".hud-tab-btn");
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = lenses[Number(btn.dataset.lens)];
+          tabBtns.forEach((b) => b.classList.remove("is-active"));
+          btn.classList.add("is-active");
+          document.getElementById("ref-lens-code").textContent = item.code;
+          document.getElementById("ref-clo-tag").textContent = item.clo;
+          document.getElementById("ref-lens-title").textContent = item.title;
+          document.getElementById("ref-lens-body").textContent = item.body;
+        });
+      });
+
+      /* Scroll Progress + 3D Tilt + Background Particles */
+      const progressBar = document.getElementById("scroll-progress");
+      window.addEventListener("scroll", () => {
+        const s = window.scrollY || document.documentElement.scrollTop;
+        const h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        progressBar.style.width = (h > 0 ? (s / h) * 100 : 0) + "%";
+      }, { passive: true });
+
+      const supportsHover = window.matchMedia("(hover: hover)").matches;
+      document.querySelectorAll(".telemetry-card").forEach((card) => {
+        card.addEventListener("mousemove", (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty("--mouse-x", x + "px");
+          card.style.setProperty("--mouse-y", y + "px");
+          if (supportsHover && card.classList.contains("tilt-card")) {
+            const ry = ((x / rect.width) - 0.5) * 5;
+            const rx = ((y / rect.height) - 0.5) * -5;
+            card.style.transform = `perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
+          }
+        });
+        card.addEventListener("mouseleave", () => {
+          if (supportsHover && card.classList.contains("tilt-card")) card.style.transform = "";
+        });
+      });
+
+      const canvas = document.getElementById("constellation-canvas");
+      if (canvas) {
+        const ctx = canvas.getContext("2d");
+        let w = (canvas.width = window.innerWidth);
+        let h = (canvas.height = window.innerHeight);
+        window.addEventListener("resize", () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; });
+        const pts = Array.from({ length: 40 }, () => ({
+          x: Math.random() * w, y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3, r: 1.2
+        }));
+        (function loop() {
+          ctx.clearRect(0, 0, w, h);
+          pts.forEach((p, i) => {
+            p.x += p.vx; p.y += p.vy;
+            if (p.x < 0 || p.x > w) p.vx *= -1;
+            if (p.y < 0 || p.y > h) p.vy *= -1;
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(125,211,252,0.5)"; ctx.fill();
+            for (let j = i + 1; j < pts.length; j++) {
+              const d = Math.hypot(p.x - pts[j].x, p.y - pts[j].y);
+              if (d < 130) {
+                ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(pts[j].x, pts[j].y);
+                ctx.strokeStyle = "rgba(56,189,248," + (1 - d / 130) * 0.16 + ")";
+                ctx.stroke();
+              }
+            }
+          });
+          requestAnimationFrame(loop);
+        })();
+      }
+    })();
+  </script>
+</body>
+</html>
