@@ -197,27 +197,27 @@
         </div>
       </div>
     </div>
-
-    <!-- Interactive Raw vs. Governed Data Inspector -->
+      
+<!-- Interactive Raw vs. Governed Data Inspector -->
     <div class="telemetry-card tilt-card" style="margin-top: 26px;">
       <div class="card-top-bar">
         <span>DATA GOVERNANCE INSPECTOR</span>
-        <span id="gov-mode-badge" class="mode-badge is-raw">STATE: RAW UNGOVERNED RECORD</span>
+        <span id="gov-mode-badge" class="mode-badge is-raw">RAW DATA (UNPROTECTED)</span>
       </div>
 
       <div class="toggle-header-row">
         <div>
-          <h3 style="margin-bottom: 4px;">Raw vs. Governed Data Record</h3>
-          <p style="font-size: 0.88rem;">Compare an exposed raw entry with a cleaned, privacy-protected record ready for analytics:</p>
+          <h3 style="margin-bottom: 4px;">Before vs. After: Cleaning &amp; Protecting Data</h3>
+          <p style="font-size: 0.88rem;">Click the button to see how personal details are cleaned and hidden before sharing:</p>
         </div>
         <button type="button" id="gov-toggle-btn" class="hud-switch-btn">
           <i class="fa-solid fa-shield-halved"></i>
-          <span>Apply Governance &amp; Cleaning</span>
+          <span>Clean &amp; Protect Data</span>
         </button>
       </div>
 
       <div class="packet-code-box" id="gov-code-preview" style="margin-top: 14px; font-family: monospace; line-height: 1.65;">
-        raw_student_survey → { full_name: "Nurul Aina", ic_no: "060412-01-5528", phone: "011-23456789", gpa: "3.85", consent: NULL }
+        Raw Form Entry → Name: "Nurul Aina" | IC: "060412-01-5528" | Phone: "011-23456789" | CGPA: "3.85" | Permission: Blank
       </div>
     </div>
 
@@ -308,7 +308,7 @@
         });
       });
 
-      /* Raw vs. Governed Data Inspector */
+/* Raw vs. Governed Data Inspector */
       const govBtn = document.getElementById("gov-toggle-btn");
       const govBadge = document.getElementById("gov-mode-badge");
       const govPreview = document.getElementById("gov-code-preview");
@@ -318,13 +318,13 @@
         isGoverned = !isGoverned;
         govBadge.classList.toggle("is-clean", isGoverned);
         govBadge.classList.toggle("is-raw", !isGoverned);
-        govBadge.textContent = isGoverned ? "STATE: GOVERNED & MASKED RECORD" : "STATE: RAW UNGOVERNED RECORD";
+        govBadge.textContent = isGoverned ? "CLEAN & SAFE DATA" : "RAW DATA (UNPROTECTED)";
         govBtn.querySelector("span").textContent = isGoverned
-          ? "Show Raw Ungoverned Record"
-          : "Apply Governance & Cleaning";
+          ? "Show Raw Data"
+          : "Clean & Protect Data";
         govPreview.textContent = isGoverned
-          ? 'governed_survey_view → { student_hash: "STU_9F3A", ic_no: "[REDACTED_PII]", phone: "[REDACTED_PII]", gpa: 3.85, consent_verified: true }'
-          : 'raw_student_survey → { full_name: "Nurul Aina", ic_no: "060412-01-5528", phone: "011-23456789", gpa: "3.85", consent: NULL }';
+          ? 'Safe Shared Data → Student ID: "STU-01" | IC: "Hidden" | Phone: "Hidden" | CGPA: 3.85 | Permission: Approved'
+          : 'Raw Form Entry → Name: "Nurul Aina" | IC: "060412-01-5528" | Phone: "011-23456789" | CGPA: "3.85" | Permission: Blank';
       });
 
       /* 4-Lens Reflection Terminal */
@@ -333,7 +333,7 @@
           code: "LENS 01 // WHAT I LEARNED",
           clo: "CLO1, CLO2 & CLO3 • Lifecycle & Governance",
           title: "Data Engineering Is an End-to-End Responsibility",
-          body: "Creating this walkthrough helped me see how every stage of the data lifecycle depends on the previous one. Even the best chart or machine learning model fails if acquisition is noisy or if personal data is left unprotected without proper governance."
+          body: "Seeing this walkthrough had open my eyes on how every stage of the data lifecycle depends on the previous one. Even the best chart or machine learning model fails if acquisition have a problem or if personal data is left unprotected without secure and tight governance."
         },
         {
           code: "LENS 02 // CHALLENGE & DECISION",
@@ -345,13 +345,13 @@
           code: "LENS 03 // CONNECTION TO SCST1133 CONCEPT / CLO",
           clo: "CLO1, CLO2 & CLO3 • Core SCST1133 Themes",
           title: "Uniting Acquisition, Lifecycle, and Ethical Stewardship",
-          body: "This artifact brings together the core themes of SCST1133: how data is acquired at the boundary, transformed through structured workflows, and protected through ethical governance and privacy standards."
+          body: "This artifact compiled the core themes of SCST1133: how data is acquired at the boundary, transformed through structured workflows, and protected through ethical governance and privacy standards."
         },
         {
           code: "LENS 04 // WHAT I WOULD IMPROVE",
-          clo: "CLO1 • Hands-On Pipeline Automation",
-          title: "Building Automated ETL Scripts with Built-In Privacy Checks",
-          body: "Next, I want to move from conceptual pipeline diagrams to writing small automated Python and SQL scripts that validate incoming CSV/JSON files, mask sensitive columns automatically, and log data quality metrics."
+          clo: "CLO1 • Verify",
+          title: "Throughly Check for Data Accuracy and Privacy",
+          body: "Next, I need to make a habit of double checking data for mistakes in the early stage, organized my files, and always ptotect personal details before sharing to others."
         }
       ];
 
