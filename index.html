@@ -332,19 +332,19 @@
         </svg>
       </div>
 
-      <!-- Telemetry Theme Inspector -->
+<!-- Telemetry Theme Inspector -->
       <div class="telemetry-card tilt-card theme-detail-box" id="theme-detail-box">
         <div class="card-top-bar">
           <span id="td-code">NODE 01 // FOUNDATIONS</span>
           <span>ACTIVE NODE</span>
         </div>
-        <h3 id="td-title">Computing &amp; Data Foundations</h3>
+        <h3 id="td-title">Computing &amp; Problem-Solving Basics</h3>
         <p id="td-desc">
-          Core computing principles, structured problem-solving, and creative ideation form the starting point of every data engineering solution—teaching how to frame problems clearly before writing code.
+          Before jumping straight into coding, we need to understand the problem clearly, break it into smaller steps, and think creatively about how to solve it.
         </p>
         <div class="theme-connection-row">
           <span class="conn-label"><i class="fa-solid fa-link"></i> Cross-Topic Connections:</span>
-          <span id="td-connection">Connects directly to <strong>Tools</strong> (implementing logic in C++ &amp; GitHub) and <strong>Data Landscape</strong> (understanding how data systems are structured).</span>
+          <span id="td-connection">Connects directly to <strong>Tools</strong> (writing code in C++ &amp; GitHub) and <strong>Data Landscape</strong> (seeing how different data systems fit together).</span>
         </div>
         <div class="theme-artifact-links" id="td-artifacts">
           <a href="project-talk1.html" class="hud-social-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i> Industry Talk 1</a>
@@ -764,13 +764,13 @@
         }
       });
 
-      /* 4. Interactive SVG SCST1133 Constellation Controller */
+/* 4. Interactive SVG SCST1133 Constellation Controller */
       const constellationThemes = {
         foundations: {
           code: "NODE 01 // FOUNDATIONS",
-          title: "Computing & Data Foundations",
-          desc: "Core computing principles, structured problem-solving, and creative ideation form the starting point of every data engineering solution—teaching how to frame problems clearly before writing code.",
-          connection: "Connects directly to <strong>Tools</strong> (implementing logic in C++ & GitHub) and <strong>Data Landscape</strong> (understanding how data systems are structured).",
+          title: "Computing & Problem-Solving Basics",
+          desc: "Before jumping straight into coding, we need to understand the problem clearly, break it into smaller steps, and think creatively about how to solve it.",
+          connection: "Connects directly to <strong>Tools</strong> (writing code in C++ & GitHub) and <strong>Data Landscape</strong> (seeing how different data systems fit together).",
           links: [
             { label: "Industry Talk 1", href: "project-talk1.html" },
             { label: "Data Lifecycle Video", href: "project-lifecycle.html" }
@@ -778,9 +778,9 @@
         },
         tools: {
           code: "NODE 02 // TOOLS",
-          title: "Engineering & Documentation Tools",
-          desc: "Practical software tools—including C++ for algorithmic logic, GitHub for version control and deployment, and HTML/CSS/JS for interactive reporting—turn conceptual designs into working deliverables.",
-          connection: "Supports <strong>Foundations</strong>, powers <strong>Acquisition</strong> scripts, and enables collaborative workflows across <strong>Industry</strong>.",
+          title: "Everyday Coding & Portfolio Tools",
+          desc: "Hands-on tools like C++ for logic, GitHub for saving and sharing projects, and HTML/CSS/JS for building webpages help turn ideas into real working projects.",
+          connection: "Supports <strong>Foundations</strong>, helps collect data in <strong>Acquisition</strong>, and reflects what teams use in <strong>Industry</strong>.",
           links: [
             { label: "Industry Talk 1", href: "project-talk1.html" },
             { label: "Industry Talk 2 (ORTECH)", href: "project-talk2.html" }
@@ -788,9 +788,9 @@
         },
         landscape: {
           code: "NODE 03 // DATA LANDSCAPE",
-          title: "Modern Data Landscape",
-          desc: "Understanding structured vs. unstructured data, operational databases, analytical warehouses, and visualization layers helps data engineers choose the right architecture for each workload.",
-          connection: "Bridges <strong>Foundations</strong> with real-world <strong>Industry</strong> practice and shapes how <strong>Acquisition</strong> pipelines ingest data.",
+          title: "How Data Is Organized",
+          desc: "Data comes in many forms—from neat tables to messy files and logs. Knowing where data lives and how it is stored helps us pick the right setup for each task.",
+          connection: "Connects <strong>Foundations</strong> with real <strong>Industry</strong> work and shapes how <strong>Acquisition</strong> gathers incoming records.",
           links: [
             { label: "Industry Talk 2 (ORTECH)", href: "project-talk2.html" },
             { label: "Data Lifecycle Video", href: "project-lifecycle.html" }
@@ -798,9 +798,9 @@
         },
         industry: {
           code: "NODE 04 // INDUSTRY",
-          title: "Industry Practice & Analytics Engineering",
-          desc: "Industry speakers demonstrated how organizations turn messy operational records into reliable business intelligence through analytics engineering, testing, and cross-team communication.",
-          connection: "Applies <strong>Tools</strong> and the <strong>Data Landscape</strong> directly to real-world stages of the <strong>Data Lifecycle</strong>.",
+          title: "Real-World Industry Practice",
+          desc: "Guest speakers showed how real companies clean messy daily records, double-check their numbers, and turn raw data into clear charts for team decisions.",
+          connection: "Uses <strong>Tools</strong> and the <strong>Data Landscape</strong> across every step of the <strong>Data Lifecycle</strong>.",
           links: [
             { label: "Industry Talk 2 (ORTECH)", href: "project-talk2.html" },
             { label: "Industry Talk 1", href: "project-talk1.html" }
@@ -808,9 +808,9 @@
         },
         acquisition: {
           code: "NODE 05 // ACQUISITION",
-          title: "Data Acquisition & Ingestion",
-          desc: "Data acquisition covers how data is captured from sensors, forms, APIs, and enterprise logs—validating schema formats and completeness right at the entry boundary.",
-          connection: "Relies on <strong>Tools</strong> and the <strong>Data Landscape</strong>, feeding clean inputs into the broader <strong>Data Lifecycle</strong>.",
+          title: "Collecting & Checking Incoming Data",
+          desc: "Data starts when it is collected from apps, forms, sensors, or online orders—and checking for mistakes right at the start saves a lot of trouble later.",
+          connection: "Relies on <strong>Tools</strong> and the <strong>Data Landscape</strong> to pass clean records into the <strong>Data Lifecycle</strong>.",
           links: [
             { label: "Data Lifecycle Video", href: "project-lifecycle.html" },
             { label: "Industry Talk 2 (ORTECH)", href: "project-talk2.html" }
@@ -818,9 +818,9 @@
         },
         lifecycle: {
           code: "NODE 06 // DATA LIFECYCLE",
-          title: "End-to-End Data Lifecycle",
-          desc: "Every dataset flows through continuous stages: acquisition, storage, cleaning/transformation, analysis, visualization, and secure archival or disposal.",
-          connection: "Receives inputs from <strong>Acquisition</strong> and <strong>Industry</strong> workflows, while being protected by <strong>Governance & Ethics</strong> and modernized by <strong>Emerging Areas</strong>.",
+          title: "The Full Data Journey",
+          desc: "Data goes through a clear step-by-step journey: being collected, stored safely, cleaned up, turned into useful charts, and eventually archived.",
+          connection: "Takes in records from <strong>Acquisition</strong> and <strong>Industry</strong>, while staying protected by <strong>Governance & Ethics</strong> and updated by <strong>Emerging Areas</strong>.",
           links: [
             { label: "Data Lifecycle Video", href: "project-lifecycle.html" },
             { label: "Industry Talk 2 (ORTECH)", href: "project-talk2.html" }
@@ -828,9 +828,9 @@
         },
         governance: {
           code: "NODE 07 // GOVERNANCE & ETHICS",
-          title: "Data Governance, Privacy & Ethics",
-          desc: "Responsible data engineering safeguards personal identifiable information (PII), tracks data lineage, enforces access rules, and prevents bias in downstream analytics.",
-          connection: "Governs every stage of the <strong>Data Lifecycle</strong> and sets ethical guardrails for <strong>Emerging Areas</strong> like AI.",
+          title: "Data Privacy, Safety & Ethics",
+          desc: "Working with data means protecting people's personal details, controlling who can view sensitive files, and making sure our results are fair and honest.",
+          connection: "Protects every stage of the <strong>Data Lifecycle</strong> and sets responsible rules for <strong>Emerging Areas</strong> like AI.",
           links: [
             { label: "Data Lifecycle Video", href: "project-lifecycle.html" },
             { label: "Industry Talk 2 (ORTECH)", href: "project-talk2.html" }
@@ -838,9 +838,9 @@
         },
         emerging: {
           code: "NODE 08 // EMERGING AREAS",
-          title: "Emerging Areas in Data Engineering",
-          desc: "Cloud-native pipelines, automated data quality checks, and AI-assisted analytics are rapidly reshaping how engineers build and monitor data platforms.",
-          connection: "Evolves the <strong>Data Lifecycle</strong> while demanding even stronger <strong>Governance & Ethics</strong> standards.",
+          title: "What's Next in Data Engineering",
+          desc: "Cloud platforms, automated error checks, and AI tools are changing how data engineers work—making pipelines faster while needing careful human oversight.",
+          connection: "Builds on the <strong>Data Lifecycle</strong> while making <strong>Governance & Ethics</strong> more important than ever.",
           links: [
             { label: "Industry Talk 1", href: "project-talk1.html" },
             { label: "Data Lifecycle Video", href: "project-lifecycle.html" }
