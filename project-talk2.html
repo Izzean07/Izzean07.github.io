@@ -109,7 +109,7 @@
   <main class="section subpage-main">
     <div class="section-header" data-num="02">
       <h1 class="section-title">Industry Talk 2: Case Study — ORTECH</h1>
-      <p class="section-hint">Speaker: Muhammad Haziq Norazmi (ORTECH) • Themes: Analytics Engineering, Data Modeling &amp; Industry Workflows</p>
+      <p class="section-hint">Speaker: Muhammad Haziq (ORTECH) </p>
     </div>
 
     <!-- Artifact Evidence & Speaker Summary Split -->
@@ -128,7 +128,7 @@
           />
         </div>
         <p class="artifact-caption">
-          <i class="fa-solid fa-briefcase"></i> Muhammad Haziq Norazmi sharing real-world analytics engineering workflows and data architecture practices at ORTECH.
+          <i class="fa-solid fa-briefcase"></i> The beginning of the talk by Muhammad Haziq.
         </p>
       </div>
 
@@ -139,7 +139,7 @@
         </div>
         <h3>Turning Raw Operational Data into Business Decisions</h3>
         <p>
-          In Industry Talk 2, <strong>Muhammad Haziq Norazmi</strong> from <strong>ORTECH</strong> walked through how modern organizations handle data behind the scenes. Rather than just writing isolated scripts, industry data teams bridge raw operational systems and business reporting through structured <strong>analytics engineering</strong>.
+          In Industry Talk 2, <strong>Muhammad Haziq </strong> from <strong>ORTECH</strong> walked through how modern organizations handle data behind the scenes. Rather than just writing isolated scripts, industry data teams bridge raw operational systems and business reporting through structured <strong>analytics engineering</strong>.
         </p>
 
         <div class="speaker-kpi-row">
@@ -216,26 +216,26 @@
       </div>
     </div>
 
-    <!-- Interactive Raw vs. Modeled Data Toggle -->
+<!-- Interactive Raw vs. Modeled Data Toggle -->
     <div class="telemetry-card tilt-card" style="margin-top: 26px;">
       <div class="card-top-bar">
         <span>DATA ARCHITECTURE INSPECTOR</span>
-        <span id="ortech-mode-badge" class="mode-badge is-raw">VIEW: RAW SOURCE TABLE</span>
+        <span id="ortech-mode-badge" class="mode-badge is-raw">RAW DATA (MESSY)</span>
       </div>
 
       <div class="toggle-header-row">
         <div>
-          <h3 style="margin-bottom: 4px;">Raw Operational Logs vs. Analytics-Ready Model</h3>
-          <p style="font-size: 0.88rem;">Toggle between raw source data and the cleaned model ready for BI reporting:</p>
+          <h3 style="margin-bottom: 4px;">Before vs. After: Cleaning Data for BI Dashboards</h3>
+          <p style="font-size: 0.88rem;">Click the button to see how messy order records are fixed before making charts and reports:</p>
         </div>
         <button type="button" id="ortech-toggle-btn" class="hud-switch-btn">
           <i class="fa-solid fa-arrows-rotate"></i>
-          <span>Switch to Clean Analytics Model</span>
+          <span>Clean Data for Charts</span>
         </button>
       </div>
 
       <div class="packet-code-box" id="ortech-code-preview" style="margin-top: 14px; font-family: monospace; line-height: 1.65;">
-        raw_orders_dump → { ord_id: "00419", cust_name: "  ali ahmad ", amt: "RM 120.00", dt: "12/05/2026", status: NULL }
+        Raw Order Record → Order: "00419" | Name: "  ali ahmad " (extra spaces) | Total: "RM 120.00" (text) | Date: "12/05/2026" | Status: Blank
       </div>
     </div>
 
@@ -321,23 +321,23 @@
         });
       });
 
-      /* Raw vs. Clean Analytics Model Toggle */
-      const toggleBtn = document.getElementById("ortech-toggle-btn");
-      const modeBadge = document.getElementById("ortech-mode-badge");
-      const codePreview = document.getElementById("ortech-code-preview");
-      let isClean = false;
+    /* Raw vs. Clean Dashboard Data Toggle */
+      const ortechBtn = document.getElementById("ortech-toggle-btn");
+      const ortechBadge = document.getElementById("ortech-mode-badge");
+      const ortechPreview = document.getElementById("ortech-code-preview");
+      let isCleanModel = false;
 
-      toggleBtn.addEventListener("click", () => {
-        isClean = !isClean;
-        modeBadge.classList.toggle("is-clean", isClean);
-        modeBadge.classList.toggle("is-raw", !isClean);
-        modeBadge.textContent = isClean ? "VIEW: CLEAN ANALYTICS MODEL" : "VIEW: RAW SOURCE TABLE";
-        toggleBtn.querySelector("span").textContent = isClean
-          ? "Switch to Raw Source Table"
-          : "Switch to Clean Analytics Model";
-        codePreview.textContent = isClean
-          ? 'fct_orders_clean → { order_id: 419, customer_name: "Ali Ahmad", amount_myr: 120.00, order_date: "2026-05-12", status: "PENDING_REVIEW", is_valid: true }'
-          : 'raw_orders_dump → { ord_id: "00419", cust_name: "  ali ahmad ", amt: "RM 120.00", dt: "12/05/2026", status: NULL }';
+      ortechBtn.addEventListener("click", () => {
+        isCleanModel = !isCleanModel;
+        ortechBadge.classList.toggle("is-clean", isCleanModel);
+        ortechBadge.classList.toggle("is-raw", !isCleanModel);
+        ortechBadge.textContent = isCleanModel ? "CLEAN DATA (DASHBOARD-READY)" : "RAW DATA (MESSY)";
+        ortechBtn.querySelector("span").textContent = isCleanModel
+          ? "Show Raw Data"
+          : "Clean Data for Charts";
+        ortechPreview.textContent = isCleanModel
+          ? 'Clean Dashboard Table → Order ID: 419 | Name: "Ali Ahmad" | Total: 120.00 (RM) | Date: 2026-05-12 | Status: "Completed"'
+          : 'Raw Order Record → Order: "00419" | Name: "  ali ahmad " (extra spaces) | Total: "RM 120.00" (text) | Date: "12/05/2026" | Status: Blank';
       });
 
       /* 4-Lens Reflection Terminal */
@@ -346,25 +346,25 @@
           code: "LENS 01 // WHAT I LEARNED",
           clo: "CLO1 & CLO2 • Industry Data Landscape",
           title: "How Analytics Engineering Bridges Code and Business Value",
-          body: "Hearing from Muhammad Haziq Norazmi at ORTECH showed me what Data Engineering looks like inside a real company. Companies don’t just need someone to write queries—they need structured, well-tested data models so every team works from the same accurate numbers."
+          body: "The talk from Muhammad Haziq at ORTECH showed me what Data Engineering looks like inside a real company. Companies don’t just need someone to write queries—they need structured, accurately-tested data models so every team works from the same numbers."
         },
         {
           code: "LENS 02 // CHALLENGE & DECISION",
           clo: "CLO1 • Understanding Industry Architecture",
           title: "Connecting Classroom Concepts to Real Production Pipelines",
-          body: "In class, we mostly work with small, clean sample files, whereas industry systems deal with messy live logs from multiple sources. Breaking ORTECH's workflow into four clear stages helped me understand how raw tables are cleaned, tested, and modeled before reaching dashboards."
+          body: "In class, we mostly work with small, clean sample files, whereas industry systems deal with messy live logs from multiple sources. Breaking ORTECH's workflow into many stages helped me understand how raw tables are cleaned, tested, and modeled before sending it to the client."
         },
         {
           code: "LENS 03 // CONNECTION TO SCST1133 CONCEPT / CLO",
           clo: "CLO2 & CLO3 • Data Landscape & Quality",
           title: "Choosing the Right Layer for Storage, Cleaning, and Analytics",
-          body: "This session directly reinforced the SCST1133 Data Landscape and Tools themes—showing why operational databases, transformation layers, and business intelligence tools each play a distinct role in keeping organizational data reliable."
+          body: "This session relates to the SCST1133 Data Landscape and Tools themes—showing the functional databases, transformation layers, and business intelligence tools each play an important as well as crucial role in keeping organizational data reliable."
         },
         {
           code: "LENS 04 // WHAT I WOULD IMPROVE",
-          clo: "CLO1 • Skill Readiness",
-          title: "Building End-to-End SQL and Data Modeling Practice Projects",
-          body: "To prepare for internships and future data engineering roles, I want to practice writing modular SQL transformations, documenting table schemas clearly, and adding basic data-quality checks to my upcoming database projects."
+          clo: "CLO1 • Personal Learning Habits",
+          title: "Understanding the Purpose Behind Data Before Analyzing It",
+          body: "To prepare for future internships, I want to improve how I approach data tasks—by asking what problem the data is solving first, double-checking messy entries before drawing conclusions, and keeping my notes and tables neat and easy for others to follow."
         }
       ];
 
