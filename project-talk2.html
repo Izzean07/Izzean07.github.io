@@ -3,51 +3,42 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Industry Talk 2: ORTECH Case Study | Izzean Zulaikha</title>
+  <title>Industry Talk 2: ORTECH (Muhammad Haziq Norazmi) | Izzean Zulaikha</title>
   <link rel="stylesheet" href="style.css?v=12" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
   <style>
-    .golden-rules-grid {
+    .speaker-kpi-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 14px;
+      gap: 10px;
+      margin: 14px 0;
     }
-    .golden-rule-card {
-      padding: 13px 15px;
+    .speaker-kpi {
+      padding: 10px 12px;
       border-radius: 10px;
       background: rgba(6, 13, 31, 0.78);
-      border-left: 3px solid #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      text-align: center;
     }
-    .golden-rule-card .rule-num {
+    .speaker-kpi strong {
       display: block;
       font-family: "Space Grotesk", sans-serif;
-      font-size: 0.76rem;
-      font-weight: 700;
+      font-size: 1.02rem;
       color: #38bdf8;
-      margin-bottom: 3px;
     }
-    .golden-rule-card strong {
-      display: block;
-      color: #ffffff;
-      font-size: 0.95rem;
-      margin-bottom: 4px;
+    .speaker-kpi span {
+      font-size: 0.75rem;
+      color: #94a3b8;
     }
-    .golden-rule-card span {
-      display: block;
-      font-size: 0.83rem;
-      color: #cbd5e1;
-      line-height: 1.45;
-    }
-    .stages-8-grid {
+    .workflow-4-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 10px;
       margin: 16px 0;
     }
-    .stage8-btn {
-      padding: 11px 13px;
+    .wf-step-btn {
+      padding: 12px 14px;
       border-radius: 10px;
       background: rgba(6, 13, 31, 0.78);
       border: 1px solid rgba(56, 189, 248, 0.25);
@@ -57,134 +48,35 @@
       cursor: pointer;
       transition: all 0.24s ease;
     }
-    .stage8-btn .s-num {
-      display: block;
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: #38bdf8;
-    }
-    .stage8-btn strong {
-      display: block;
-      font-size: 0.92rem;
-      color: #ffffff;
-      margin: 2px 0;
-    }
-    .stage8-btn small {
-      display: block;
-      font-size: 0.76rem;
-      color: #94a3b8;
-    }
-    .stage8-btn.is-active,
-    .stage8-btn:hover {
-      border-color: #38bdf8;
-      background: rgba(56, 189, 248, 0.16);
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.22);
-    }
-    .delivery-5-flow {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 10px;
-      margin: 14px 0 18px;
-    }
-    .delivery-step-box {
-      padding: 12px;
-      border-radius: 10px;
-      background: rgba(6, 13, 31, 0.76);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      text-align: center;
-    }
-    .delivery-step-box.is-highlight {
-      border-color: #38bdf8;
-      background: rgba(56, 189, 248, 0.15);
-    }
-    .delivery-step-box span {
+    .wf-step-btn .wf-num {
       display: block;
       font-family: "Space Grotesk", sans-serif;
       font-size: 0.74rem;
       font-weight: 700;
       color: #38bdf8;
-      margin-bottom: 4px;
-    }
-    .delivery-step-box strong {
-      font-size: 0.85rem;
-      color: #ffffff;
-    }
-    .gantt-mini-wrap {
-      margin-top: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .gantt-row {
-      display: grid;
-      grid-template-columns: 205px 1fr;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.8rem;
-    }
-    .gantt-label {
-      color: #cbd5e1;
-      font-weight: 600;
-    }
-    .gantt-track {
-      height: 14px;
-      border-radius: 999px;
-      background: rgba(2, 8, 23, 0.85);
-      border: 1px solid rgba(56, 189, 248, 0.2);
-      position: relative;
-      overflow: hidden;
-    }
-    .gantt-bar {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #0284c7, #38bdf8);
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
-    }
-    .control-4-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-top: 12px;
-    }
-    .control-card {
-      padding: 11px 14px;
-      border-radius: 10px;
-      background: rgba(6, 13, 31, 0.72);
-      border: 1px solid rgba(56, 189, 248, 0.22);
-    }
-    .control-card strong {
-      color: #38bdf8;
-      font-size: 0.82rem;
-      display: block;
       margin-bottom: 2px;
     }
-    .control-card span {
-      font-size: 0.85rem;
-      color: #e2e8f0;
+    .wf-step-btn strong {
+      display: block;
+      font-size: 0.94rem;
+      color: #ffffff;
+      margin-bottom: 3px;
     }
-    .quote-callout {
-      margin-top: 14px;
-      padding: 12px 16px;
-      border-radius: 10px;
-      background: rgba(56, 189, 248, 0.09);
-      border: 1px dashed rgba(56, 189, 248, 0.4);
-      font-style: italic;
-      color: #e2e8f0;
-      font-size: 0.88rem;
+    .wf-step-btn small {
+      display: block;
+      font-size: 0.76rem;
+      color: #94a3b8;
+    }
+    .wf-step-btn.is-active,
+    .wf-step-btn:hover {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.16);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.22);
     }
     @media (max-width: 860px) {
-      .golden-rules-grid,
-      .stages-8-grid,
-      .delivery-5-flow,
-      .control-4-grid {
+      .speaker-kpi-row,
+      .workflow-4-grid {
         grid-template-columns: 1fr;
-      }
-      .gantt-row {
-        grid-template-columns: 1fr;
-        gap: 4px;
       }
     }
   </style>
@@ -206,6 +98,7 @@
     <div class="logo">E-PORTFOLIO</div>
     <ul class="nav-links">
       <li><a href="index.html#about">About Me</a></li>
+      <li><a href="index.html#learning">Education</a></li>
       <li><a href="index.html#scst1133-journey">SCST1133 Journey</a></li>
       <li><a href="index.html#projects">Projects</a></li>
       <li><a href="index.html#course-summary">Summary</a></li>
@@ -215,214 +108,134 @@
 
   <main class="section subpage-main">
     <div class="section-header" data-num="02">
-      <h1 class="section-title">Industry Talk 2: ORTECH Case Study</h1>
-      <p class="section-hint">Speaker: Muhammad Haziq Norazmi (ORTECH) • Themes: Analytics Engineering Delivery, Project Lifecycle &amp; Governance</p>
+      <h1 class="section-title">Industry Talk 2: Case Study — ORTECH</h1>
+      <p class="section-hint">Speaker: Muhammad Haziq Norazmi (ORTECH) • Themes: Analytics Engineering, Data Modeling &amp; Industry Workflows</p>
     </div>
 
-    <!-- Artifact Evidence & Speaker Summary Split (Requirement C) -->
+    <!-- Artifact Evidence & Speaker Summary Split -->
     <div class="evidence-split-grid">
       <div class="telemetry-card tilt-card">
         <div class="card-top-bar">
-          <span>ARTIFACT EVIDENCE // LECTURE CAPTURE</span>
-          <span>TALK 02 • ORTECH</span>
+          <span>ARTIFACT EVIDENCE // SESSION CAPTURE</span>
+          <span>TALK 02 • SCST1133</span>
         </div>
         <div class="artifact-photo-box">
-          <!-- EDIT IMAGE HERE: Rename one of your ORTECH lecture photos (e.g., 20261124_110535.jpg) to images/talk2.jpg -->
+          <!-- EDIT IMAGE HERE: Upload your Talk 2 photo as images/talk2.jpg -->
           <img
             src="images/talk2.jpg"
-            alt="Industrial Talk - Case Study: ORTECH by Muhammad Haziq Norazmi"
-            onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='image/talk2.jpg';}else{this.parentElement.innerHTML='<div class=\'lp-photo-placeholder\'><i class=\'fa-regular fa-image\'></i><span>Upload images/talk2.jpg</span><small>Rename your ORTECH slide photo to images/talk2.jpg</small></div>';}"
+            alt="Industry Talk 2 - ORTECH Case Study by Muhammad Haziq Norazmi"
+            onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='image/talk2.jpg';}else{this.parentElement.innerHTML='<div class=\'lp-photo-placeholder\'><i class=\'fa-regular fa-image\'></i><span>Upload images/talk2.jpg</span><small>Replace with your Talk 2 session photo</small></div>';}"
           />
         </div>
-        <p class="artifact-caption"><i class="fa-solid fa-chalkboard-user"></i> Live session snapshot from Muhammad Haziq Norazmi’s Industrial Talk on ORTECH’s project delivery lifecycle.</p>
+        <p class="artifact-caption">
+          <i class="fa-solid fa-briefcase"></i> Muhammad Haziq Norazmi sharing real-world analytics engineering workflows and data architecture practices at ORTECH.
+        </p>
       </div>
 
       <div class="telemetry-card tilt-card">
         <div class="card-top-bar">
-          <span>SESSION OVERVIEW // ORTECH</span>
+          <span>INDUSTRY CASE STUDY // ORTECH</span>
           <span>ANALYTICS ENGINEERING</span>
         </div>
-        <h3>How Analytics Engineering Projects Move from Idea to Closure</h3>
+        <h3>Turning Raw Operational Data into Business Decisions</h3>
         <p>
-          <strong>Muhammad Haziq Norazmi (ORTECH)</strong> walked us through how real-world analytics engineering engagements are delivered end-to-end—from the first client conversation to formal handover. Rather than jumping straight into coding or tools, ORTECH structures every engagement around <strong>8 major stages</strong>, clear <strong>completion gates</strong>, and verifiable acceptance evidence.
+          In Industry Talk 2, <strong>Muhammad Haziq Norazmi</strong> from <strong>ORTECH</strong> walked through how modern organizations handle data behind the scenes. Rather than just writing isolated scripts, industry data teams bridge raw operational systems and business reporting through structured <strong>analytics engineering</strong>.
         </p>
 
-        <div class="golden-rules-grid">
-          <div class="golden-rule-card">
-            <span class="rule-num">RULE 01</span>
-            <strong>ASK before you build</strong>
-            <span>Understand the real business problem first.</span>
+        <div class="speaker-kpi-row">
+          <div class="speaker-kpi">
+            <strong>Raw → Clean</strong>
+            <span>Structured Modeling</span>
           </div>
-          <div class="golden-rule-card">
-            <span class="rule-num">RULE 02</span>
-            <strong>PLAN before you promise</strong>
-            <span>Break work into activities, owners and time.</span>
+          <div class="speaker-kpi">
+            <strong>Quality Tests</strong>
+            <span>Reliable Metrics</span>
           </div>
-          <div class="golden-rule-card">
-            <span class="rule-num">RULE 03</span>
-            <strong>PROVE before you say “done”</strong>
-            <span>Use deliverables, tests and acceptance evidence.</span>
+          <div class="speaker-kpi">
+            <strong>Team Alignment</strong>
+            <span>Tech + Business</span>
           </div>
+        </div>
+
+        <p style="font-size: 0.9rem;">
+          A major takeaway from the session was how much industry value depends on <strong>clean data modeling, clear documentation, and automated checks</strong>—so analysts and decision-makers can trust every dashboard without manually fixing spreadsheets.
+        </p>
+
+        <div class="tags">
+          <span>ORTECH</span>
+          <span>Analytics Engineering</span>
+          <span>Data Modeling</span>
+          <span>Data Landscape</span>
         </div>
       </div>
     </div>
 
-    <!-- Interactive 8-Stage ORTECH Project Lifecycle Explorer -->
+    <!-- Interactive 4-Stage Analytics Engineering Workflow -->
     <div class="telemetry-card tilt-card" style="margin-top: 26px;">
       <div class="card-top-bar">
-        <span>INTERACTIVE FRAMEWORK // ONE PROJECT, EIGHT MAJOR STAGES</span>
+        <span>INDUSTRY WORKFLOW // ANALYTICS ENGINEERING PIPELINE</span>
         <span>CLICK ANY STAGE</span>
       </div>
-      <h3>Explore ORTECH’s 8-Stage Engagement Lifecycle &amp; Completion Gates</h3>
-      <p>As emphasized in the talk, phases may overlap or repeat, and progress requires concrete evidence—not just a “done” status. Click any stage below to inspect its activities and completion gate:</p>
+      <h3>How Raw Records Become Trusted Insights</h3>
+      <p>Click through each stage of the workflow highlighted during the ORTECH sharing session:</p>
 
-      <div class="stages-8-grid" id="ortech-8-grid">
-        <button type="button" class="stage8-btn is-active" data-idx="0">
-          <span class="s-num">STAGE 01</span>
-          <strong>Engage</strong>
-          <small>Understand the opportunity</small>
+      <div class="workflow-4-grid" id="ortech-wf-grid">
+        <button type="button" class="wf-step-btn is-active" data-idx="0">
+          <span class="wf-num">STAGE 01</span>
+          <strong>Operational Sources</strong>
+          <small>Apps, logs &amp; raw tables</small>
         </button>
-        <button type="button" class="stage8-btn" data-idx="1">
-          <span class="s-num">STAGE 02</span>
-          <strong>Award</strong>
-          <small>Agree on scope &amp; authority</small>
+        <button type="button" class="wf-step-btn" data-idx="1">
+          <span class="wf-num">STAGE 02</span>
+          <strong>Clean &amp; Model</strong>
+          <small>Standardize &amp; join schemas</small>
         </button>
-        <button type="button" class="stage8-btn" data-idx="2">
-          <span class="s-num">STAGE 03</span>
-          <strong>Kickoff</strong>
-          <small>Align roles &amp; working rules</small>
+        <button type="button" class="wf-step-btn" data-idx="2">
+          <span class="wf-num">STAGE 03</span>
+          <strong>Validate &amp; Test</strong>
+          <small>Check nulls &amp; duplicates</small>
         </button>
-        <button type="button" class="stage8-btn" data-idx="3">
-          <span class="s-num">STAGE 04</span>
-          <strong>Discover</strong>
-          <small>Document &amp; approve needs</small>
-        </button>
-        <button type="button" class="stage8-btn" data-idx="4">
-          <span class="s-num">STAGE 05</span>
-          <strong>Plan</strong>
-          <small>Design &amp; schedule work</small>
-        </button>
-        <button type="button" class="stage8-btn" data-idx="5">
-          <span class="s-num">STAGE 06</span>
-          <strong>Build</strong>
-          <small>Develop &amp; monitor progress</small>
-        </button>
-        <button type="button" class="stage8-btn" data-idx="6">
-          <span class="s-num">STAGE 07</span>
-          <strong>Validate</strong>
-          <small>Test, accept &amp; deploy</small>
-        </button>
-        <button type="button" class="stage8-btn" data-idx="7">
-          <span class="s-num">STAGE 08</span>
-          <strong>Close</strong>
-          <small>Handover &amp; formal closure</small>
+        <button type="button" class="wf-step-btn" data-idx="3">
+          <span class="wf-num">STAGE 04</span>
+          <strong>BI &amp; Reporting</strong>
+          <small>Dashboards for decisions</small>
         </button>
       </div>
 
-      <div class="pipeline-inspector" id="o8-inspector">
+      <div class="pipeline-inspector">
         <div class="inspector-header">
-          <span id="o8-badge">STAGE 01 // ENGAGE — UNDERSTAND THE OPPORTUNITY</span>
-          <span id="o8-phase-tag">BEFORE DEVELOPMENT BEGINS</span>
+          <span id="wf-badge">STAGE 01 // OPERATIONAL SOURCES</span>
+          <span id="wf-role">ROLE: DATA INGESTION</span>
         </div>
-        <p id="o8-desc">
-          Work begins before anyone writes code: (01) <strong>Listen</strong> to what business problem is being described, (02) <strong>Clarify</strong> who is affected, what data exists, and what outcome is needed, and (03) <strong>Qualify</strong> whether the request is feasible and within the team’s capability.
+        <p id="wf-desc">
+          Raw transactions, user logs, and form submissions arrive from daily business applications in different formats and naming styles.
         </p>
-        <div class="packet-code-box" id="o8-gate">
-          Readiness Check: The problem, stakeholders and key assumptions are clear enough to prepare a proposal.
+        <div class="packet-code-box" id="wf-takeaway">
+          Industry Lesson: Never expose raw operational tables directly to business dashboards—always stage and clean them first.
         </div>
       </div>
     </div>
 
-    <!-- Stage 5 Data Delivery Approach + W1-W8 Timeline & Weekly Control -->
+    <!-- Interactive Raw vs. Modeled Data Toggle -->
     <div class="telemetry-card tilt-card" style="margin-top: 26px;">
       <div class="card-top-bar">
-        <span>DESIGN, EXECUTION &amp; CONTROL // ORTECH METHODOLOGY</span>
-        <span id="ctrl-status-badge" class="mode-badge is-raw">SCENARIO: NORMAL SCHEDULE</span>
-      </div>
-      <h3>Translating Needs into a Delivery Approach &amp; 8-Week Execution Plan</h3>
-      <p>Muhammad Haziq highlighted that a good design explains <em>how the pieces work together</em>—not just which tools we like—while answering key maintenance questions (<em>What can be reused? What depends on what? Who will maintain the solution?</em>):</p>
-
-      <!-- 5-Step Delivery Flow from Slide 09 -->
-      <div class="delivery-5-flow">
-        <div class="delivery-step-box">
-          <span>01 // SOURCES</span>
-          <strong>Business Data</strong>
-        </div>
-        <div class="delivery-step-box">
-          <span>02 // PREPARE</span>
-          <strong>Clean &amp; Combine</strong>
-        </div>
-        <div class="delivery-step-box">
-          <span>03 // ORGANIZE</span>
-          <strong>Trusted Information</strong>
-        </div>
-        <div class="delivery-step-box">
-          <span>04 // PRESENT</span>
-          <strong>Reports &amp; Analysis</strong>
-        </div>
-        <div class="delivery-step-box is-highlight">
-          <span>05 // USE</span>
-          <strong>Business Decisions</strong>
-        </div>
+        <span>DATA ARCHITECTURE INSPECTOR</span>
+        <span id="ortech-mode-badge" class="mode-badge is-raw">VIEW: RAW SOURCE TABLE</span>
       </div>
 
-      <!-- Illustrative 8-Week Gantt Chart from Slide 10 -->
-      <div class="gantt-mini-wrap" aria-label="Illustrative 8-Week Engagement Sequencing">
-        <div class="gantt-row">
-          <span class="gantt-label">W1–W2: Discovery &amp; review</span>
-          <div class="gantt-track"><div class="gantt-bar" style="left: 0%; width: 25%;"></div></div>
-        </div>
-        <div class="gantt-row">
-          <span class="gantt-label">W1–W3: Data access &amp; readiness</span>
-          <div class="gantt-track"><div class="gantt-bar" id="bar-access" style="left: 0%; width: 37.5%;"></div></div>
-        </div>
-        <div class="gantt-row">
-          <span class="gantt-label">W3–W6: Build solution components</span>
-          <div class="gantt-track"><div class="gantt-bar" id="bar-build" style="left: 25%; width: 50%;"></div></div>
-        </div>
-        <div class="gantt-row">
-          <span class="gantt-label">W4–W6: Internal checks</span>
-          <div class="gantt-track"><div class="gantt-bar" style="left: 37.5%; width: 37.5%;"></div></div>
-        </div>
-        <div class="gantt-row">
-          <span class="gantt-label">W6–W7: User testing &amp; fixes</span>
-          <div class="gantt-track"><div class="gantt-bar" id="bar-uat" style="left: 62.5%; width: 25%;"></div></div>
-        </div>
-        <div class="gantt-row">
-          <span class="gantt-label">W8: Deployment &amp; handover</span>
-          <div class="gantt-track"><div class="gantt-bar" style="left: 87.5%; width: 12.5%;"></div></div>
-        </div>
-      </div>
-
-      <!-- Weekly Control & Change Control Simulator (Slide 12) -->
-      <div class="toggle-header-row" style="margin-top: 20px;">
+      <div class="toggle-header-row">
         <div>
-          <h4 style="color: #ffffff; margin-bottom: 4px;">Weekly Control &amp; Change Management Simulation</h4>
-          <p style="font-size: 0.88rem;">Test ORTECH’s weekly control loop (<em>Progress, Issues, Decisions, Changes</em>) when an upstream data delay occurs:</p>
+          <h3 style="margin-bottom: 4px;">Raw Operational Logs vs. Analytics-Ready Model</h3>
+          <p style="font-size: 0.88rem;">Toggle between raw source data and the cleaned model ready for BI reporting:</p>
         </div>
-        <button type="button" id="delay-sim-btn" class="hud-switch-btn">
-          <i class="fa-solid fa-triangle-exclamation"></i>
-          <span>Simulate Client Data Delay</span>
+        <button type="button" id="ortech-toggle-btn" class="hud-switch-btn">
+          <i class="fa-solid fa-arrows-rotate"></i>
+          <span>Switch to Clean Analytics Model</span>
         </button>
       </div>
 
-      <div class="control-4-grid">
-        <div class="control-card">
-          <strong>PROGRESS — Are we on schedule?</strong>
-          <span id="ctrl-progress">W1–W3 data access and component build are tracking on baseline schedule.</span>
-        </div>
-        <div class="control-card">
-          <strong>ISSUES — What blocks the team?</strong>
-          <span id="ctrl-issues">No blockers reported; source credentials verified.</span>
-        </div>
-        <div class="control-card">
-          <strong>DECISIONS — Who must approve what?</strong>
-          <span id="ctrl-decisions">Project sponsor and PM sign off on design assumptions before W4 checks.</span>
-        </div>
-        <div class="control-card">
-          <strong>CHANGES — What has changed in scope?</strong>
-          <span id="ctrl-changes">Baseline scope locked; zero unapproved changes.</span>
-        </div>
+      <div class="packet-code-box" id="ortech-code-preview" style="margin-top: 14px; font-family: monospace; line-height: 1.65;">
+        raw_orders_dump → { ord_id: "00419", cust_name: "  ali ahmad ", amt: "RM 120.00", dt: "12/05/2026", status: NULL }
       </div>
     </div>
 
@@ -432,7 +245,7 @@
         <span>4-LENS REFLECTION TERMINAL</span>
         <span>REQUIREMENT D</span>
       </div>
-      <h3>Critical Reflection on Industry Talk 2 (ORTECH)</h3>
+      <h3>Critical Reflection on Industry Talk 2</h3>
 
       <div class="hud-tabs" role="tablist" aria-label="Reflection lenses">
         <button type="button" class="hud-tab-btn is-active" data-lens="0" role="tab">01 // Key Learning</button>
@@ -444,11 +257,11 @@
       <div class="hud-terminal-screen">
         <div class="terminal-meta">
           <span id="ref-lens-code">LENS 01 // WHAT I LEARNED</span>
-          <span id="ref-clo-tag" class="clo-pill">CLO2 • Industry Practice &amp; Project Delivery</span>
+          <span id="ref-clo-tag" class="clo-pill">CLO1 &amp; CLO2 • Industry Data Landscape</span>
         </div>
-        <h4 id="ref-lens-title">Why “Done” Coding Is Not the Same as a Closed Project</h4>
+        <h4 id="ref-lens-title">How Analytics Engineering Bridges Code and Business Value</h4>
         <p id="ref-lens-body">
-          Muhammad Haziq’s talk changed how I view real-world data engineering work. In university labs, finishing a program usually means we are done—but in industry, “a ‘done’ task is not necessarily an accepted deliverable, and an accepted deliverable is not necessarily a closed project.” Remembering ORTECH’s three rules—Ask before you build, Plan before you promise, and Prove before you say “done”—showed me how technical pipelines depend on clear requirements, testing evidence, and proper user handover.
+          Hearing from Muhammad Haziq Norazmi at ORTECH showed me what Data Engineering looks like inside a real company. Companies don’t just need someone to write queries—they need structured, well-tested data models so every team works from the same accurate numbers.
         </p>
       </div>
     </div>
@@ -456,6 +269,7 @@
     <!-- Navigation Footer -->
     <div class="subpage-nav-footer">
       <a href="project-talk1.html" class="hud-social-btn"><i class="fa-solid fa-arrow-left"></i> Previous: Industry Talk 1</a>
+      <a href="index.html#projects" class="hud-social-btn"><i class="fa-solid fa-house"></i> Back to All Projects</a>
       <a href="project-lifecycle.html" class="hud-social-btn">Next: Data Lifecycle Video <i class="fa-solid fa-arrow-right"></i></a>
     </div>
   </main>
@@ -466,125 +280,91 @@
 
   <script>
     (function () {
-      /* Interactive 8-Stage ORTECH Lifecycle Explorer */
-      const stages8 = [
+      /* Interactive 4-Stage ORTECH Workflow */
+      const stages = [
         {
-          badge: "STAGE 01 // ENGAGE — UNDERSTAND THE OPPORTUNITY",
-          tag: "CLIENT ENGAGEMENT",
-          desc: "Work begins before anyone writes code: (01) Listen to what business problem is being described, (02) Clarify who is affected, what data exists, and what outcome is needed, and (03) Qualify whether the request is feasible and within the team’s capability.",
-          gate: "Readiness Check: The problem, stakeholders and key assumptions are clear enough to prepare a proposal."
+          badge: "STAGE 01 // OPERATIONAL SOURCES",
+          role: "ROLE: DATA INGESTION",
+          desc: "Raw transactions, user logs, and form submissions arrive from daily business applications in different formats and naming styles.",
+          takeaway: "Industry Lesson: Never expose raw operational tables directly to business dashboards—always stage and clean them first."
         },
         {
-          badge: "STAGE 02 // AWARD — AGREE ON WHAT WILL BE DELIVERED",
-          tag: "PROPOSAL & AWARD",
-          desc: "A proposal converts a business conversation into an accountable engagement across three pillars: (01) Define scope, exclusions, and assumptions; (02) Estimate approach, timeline, effort, and cost; (03) Authorize via award, purchase order, or agreement. Watch the difference between 'we discussed it' and 'we agreed to deliver it.'",
-          gate: "Completion Gate: An authorized project award or agreed engagement permits execution to begin."
+          badge: "STAGE 02 // CLEAN & MODEL",
+          role: "ROLE: ANALYTICS ENGINEERING",
+          desc: "Raw fields are standardized into consistent column names, clear data types, and modular fact/dimension tables.",
+          takeaway: "Industry Lesson: Well-structured models make queries faster, simpler to read, and reusable across teams."
         },
         {
-          badge: "STAGE 03 // KICKOFF — ALIGNMENT CHECKPOINT",
-          tag: "PROJECT INITIATION",
-          desc: "Everyone leaves kickoff knowing what must happen next across four dimensions: WHO (project sponsor, business users, PM, engineers), WHAT (scope, objectives, intended outcomes), WHEN (milestones, dependencies, timing), and HOW (meetings, decisions, issues, escalation).",
-          gate: "Completion Gate: Roles, initial plan and working arrangements are acknowledged; open actions have owners."
+          badge: "STAGE 03 // VALIDATE & TEST",
+          role: "ROLE: DATA QUALITY ASSURANCE",
+          desc: "Automated checks verify that primary keys are unique, required fields are not null, and totals match source records.",
+          takeaway: "Industry Lesson: Catching broken data early prevents misleading reports from reaching stakeholders."
         },
         {
-          badge: "STAGE 04 // DISCOVER — DOCUMENT & APPROVE NEEDS",
-          tag: "REQUIREMENTS & DATA ACCESS",
-          desc: "Detailed discovery reviews existing data sources, access readiness, business definitions, and edge cases so the engineering team knows exactly what raw inputs exist before building transformations.",
-          gate: "Completion Gate: Business requirements and data access readiness are documented and approved."
-        },
-        {
-          badge: "STAGE 05 // PLAN — TRANSLATE NEEDS INTO A DELIVERY APPROACH",
-          tag: "DESIGN & EXECUTION PLAN",
-          desc: "Design explains how the pieces work together across five steps (Sources: Business data -> Prepare: Clean & combine -> Organize: Trusted information -> Present: Reports & analysis -> Use: Business decisions) and sequences activities, durations, dependencies, and milestones.",
-          gate: "Completion Gate: Solution approach, assumptions and major dependencies have been reviewed and agreed."
-        },
-        {
-          badge: "STAGE 06 // BUILD — DEVELOP & MONITOR PROGRESS",
-          tag: "EXECUTION & WEEKLY CONTROL",
-          desc: "Engineers build solution components and run internal checks while weekly project management tracks Progress (schedule), Issues (blockers), Decisions (approvals), and Changes (scope adjustments).",
-          gate: "Completion Gate: Solution components pass internal quality checks and meet functional specifications."
-        },
-        {
-          badge: "STAGE 07 // VALIDATE — GO-LIVE IS A CONTROLLED TRANSITION",
-          tag: "RELEASE & HANDOVER",
-          desc: "Split into two parallel tracks—Deploy & Verify (confirm readiness, deploy to environment, check accessibility/results, monitor initial issues) and Enable Users & Support (conduct training/ToT, provide user/operations guides, clarify support responsibilities, confirm handover items received).",
-          gate: "Completion Gate: Deployment is verified and agreed training/handover obligations are fulfilled."
-        },
-        {
-          badge: "STAGE 08 // CLOSE — WHEN IS A PROJECT OFFICIALLY COMPLETE?",
-          tag: "CLOSING THE ENGAGEMENT",
-          desc: "Official completion requires five steps of acceptance evidence: (01) Built — agreed solution delivered; (02) Validated — required testing accepted; (03) Released — production target ready; (04) Transferred — training and handover completed; (05) Closed — formal contractual closure achieved.",
-          gate: "Key Principle: A 'done' task is not necessarily an accepted deliverable. An accepted deliverable is not necessarily a closed project."
+          badge: "STAGE 04 // BI & REPORTING",
+          role: "ROLE: DECISION SUPPORT",
+          desc: "Clean, documented tables feed dashboards and KPI trackers that teams use for daily operational decisions.",
+          takeaway: "Industry Lesson: Clear communication between engineers and business users turns data into real impact."
         }
       ];
 
-      const stageBtns = document.querySelectorAll("#ortech-8-grid .stage8-btn");
-      stageBtns.forEach((btn) => {
+      const wfBtns = document.querySelectorAll("#ortech-wf-grid .wf-step-btn");
+      wfBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
-          const item = stages8[Number(btn.dataset.idx)];
-          stageBtns.forEach((b) => b.classList.remove("is-active"));
+          const item = stages[Number(btn.dataset.idx)];
+          wfBtns.forEach((b) => b.classList.remove("is-active"));
           btn.classList.add("is-active");
-          document.getElementById("o8-badge").textContent = item.badge;
-          document.getElementById("o8-phase-tag").textContent = item.tag;
-          document.getElementById("o8-desc").textContent = item.desc;
-          document.getElementById("o8-gate").textContent = item.gate;
+          document.getElementById("wf-badge").textContent = item.badge;
+          document.getElementById("wf-role").textContent = item.role;
+          document.getElementById("wf-desc").textContent = item.desc;
+          document.getElementById("wf-takeaway").textContent = item.takeaway;
         });
       });
 
-      /* Weekly Control & Change Control Simulator (Slide 12 Example) */
-      const delayBtn = document.getElementById("delay-sim-btn");
-      const ctrlBadge = document.getElementById("ctrl-status-badge");
-      let isDelayed = false;
+      /* Raw vs. Clean Analytics Model Toggle */
+      const toggleBtn = document.getElementById("ortech-toggle-btn");
+      const modeBadge = document.getElementById("ortech-mode-badge");
+      const codePreview = document.getElementById("ortech-code-preview");
+      let isClean = false;
 
-      delayBtn.addEventListener("click", () => {
-        isDelayed = !isDelayed;
-        ctrlBadge.classList.toggle("is-raw", !isDelayed);
-        ctrlBadge.classList.toggle("is-clean", isDelayed);
-        ctrlBadge.textContent = isDelayed ? "ACTION: CORRECTIVE PLAN APPLIED" : "SCENARIO: NORMAL SCHEDULE";
-        delayBtn.querySelector("span").textContent = isDelayed ? "Reset to Normal Schedule" : "Simulate Client Data Delay";
-
-        document.getElementById("ctrl-progress").textContent = isDelayed
-          ? "Impact assessed: Data access extended into W4; downstream build milestones re-baselined."
-          : "W1–W3 data access and component build are tracking on baseline schedule.";
-        document.getElementById("ctrl-issues").textContent = isDelayed
-          ? "BLOCKER: Client source data access is delayed -> team builds schema mockups in parallel."
-          : "No blockers reported; source credentials verified.";
-        document.getElementById("ctrl-decisions").textContent = isDelayed
-          ? "PM & Client Sponsor approve corrective action and updated W4–W8 verification window."
-          : "Project sponsor and PM sign off on design assumptions before W4 checks.";
-        document.getElementById("ctrl-changes").textContent = isDelayed
-          ? "Timeline dependency updated via change control; handover verification gate protected."
-          : "Baseline scope locked; zero unapproved changes.";
-
-        document.getElementById("bar-access").style.width = isDelayed ? "50%" : "37.5%";
-        document.getElementById("bar-build").style.left = isDelayed ? "37.5%" : "25%";
+      toggleBtn.addEventListener("click", () => {
+        isClean = !isClean;
+        modeBadge.classList.toggle("is-clean", isClean);
+        modeBadge.classList.toggle("is-raw", !isClean);
+        modeBadge.textContent = isClean ? "VIEW: CLEAN ANALYTICS MODEL" : "VIEW: RAW SOURCE TABLE";
+        toggleBtn.querySelector("span").textContent = isClean
+          ? "Switch to Raw Source Table"
+          : "Switch to Clean Analytics Model";
+        codePreview.textContent = isClean
+          ? 'fct_orders_clean → { order_id: 419, customer_name: "Ali Ahmad", amount_myr: 120.00, order_date: "2026-05-12", status: "PENDING_REVIEW", is_valid: true }'
+          : 'raw_orders_dump → { ord_id: "00419", cust_name: "  ali ahmad ", amt: "RM 120.00", dt: "12/05/2026", status: NULL }';
       });
 
       /* 4-Lens Reflection Terminal */
       const lenses = [
         {
           code: "LENS 01 // WHAT I LEARNED",
-          clo: "CLO2 • Industry Practice & Project Delivery",
-          title: "Why “Done” Coding Is Not the Same as a Closed Project",
-          body: "Muhammad Haziq’s talk changed how I view real-world data engineering work. In university labs, finishing a program usually means we are done—but in industry, 'a \"done\" task is not necessarily an accepted deliverable, and an accepted deliverable is not necessarily a closed project.' Remembering ORTECH’s three rules—Ask before you build, Plan before you promise, and Prove before you say 'done'—showed me how technical pipelines depend on clear requirements, testing evidence, and proper user handover."
+          clo: "CLO1 & CLO2 • Industry Data Landscape",
+          title: "How Analytics Engineering Bridges Code and Business Value",
+          body: "Hearing from Muhammad Haziq Norazmi at ORTECH showed me what Data Engineering looks like inside a real company. Companies don’t just need someone to write queries—they need structured, well-tested data models so every team works from the same accurate numbers."
         },
         {
           code: "LENS 02 // CHALLENGE & DECISION",
-          clo: "CLO2 • Structured Thinking",
-          title: "Connecting Technical Data Pipelines to Project Governance",
-          body: "As a first-year student focused on coding fundamentals, it was initially eye-opening to see how much structured project management—such as completion gates, stakeholder alignment at kickoff, and weekly change control—surrounds analytics engineering. I decided to map ORTECH’s 8 stages and 5-step delivery flow interactively on this page so I can apply the same 'Ask, Plan, Prove' discipline to my future group projects."
+          clo: "CLO1 • Understanding Industry Architecture",
+          title: "Connecting Classroom Concepts to Real Production Pipelines",
+          body: "In class, we mostly work with small, clean sample files, whereas industry systems deal with messy live logs from multiple sources. Breaking ORTECH's workflow into four clear stages helped me understand how raw tables are cleaned, tested, and modeled before reaching dashboards."
         },
         {
           code: "LENS 03 // CONNECTION TO SCST1133 CONCEPT / CLO",
-          clo: "CLO2 & CLO3 • Data Landscape, Industry & Governance",
-          title: "Turning Business Data into Trusted Organizational Decisions",
-          body: "ORTECH’s 5-step delivery model (Sources -> Prepare -> Organize -> Present -> Use) directly mirrors SCST1133’s Data Landscape, Acquisition, and Governance themes—showing that data tools only create value when raw business data is cleaned, organized into trusted information, and maintained with clear ownership."
+          clo: "CLO2 & CLO3 • Data Landscape & Quality",
+          title: "Choosing the Right Layer for Storage, Cleaning, and Analytics",
+          body: "This session directly reinforced the SCST1133 Data Landscape and Tools themes—showing why operational databases, transformation layers, and business intelligence tools each play a distinct role in keeping organizational data reliable."
         },
         {
           code: "LENS 04 // WHAT I WOULD IMPROVE",
-          clo: "CLO2 • Applied Practice",
-          title: "Practicing with a Real Client Problem Brief",
-          body: "To deepen what I gained from this session, I would apply ORTECH’s Stage 1–5 framework to an actual sample client challenge—writing out the exact discovery questions, assumptions, W1–W8 activity plan, and acceptance criteria before choosing any software tools."
+          clo: "CLO1 • Skill Readiness",
+          title: "Building End-to-End SQL and Data Modeling Practice Projects",
+          body: "To prepare for internships and future data engineering roles, I want to practice writing modular SQL transformations, documenting table schemas clearly, and adding basic data-quality checks to my upcoming database projects."
         }
       ];
 
