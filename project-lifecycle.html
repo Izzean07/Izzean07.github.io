@@ -112,12 +112,12 @@
 
         <div class="video-embed-box">
           <!-- EDIT YOUTUBE EMBED URL HERE: Replace YOUR_VIDEO_ID with your YouTube video ID -->
-          <iframe
-            src="https://www.youtube.com/embed/YOUR_VIDEO_ID"
-            title="SCST1133 Data Engineering Lifecycle Video"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen
-          ></iframe>
+         <iframe
+  src="https://www.youtube.com/embed/5VD28FKk4vI"
+  title="SCST1133 | The Data Engineering Lifecycle | S04-G4"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+  allowfullscreen>
+</iframe>
         </div>
 
         <p class="artifact-caption">
@@ -190,10 +190,10 @@
           <span id="lc-control">CONTROL: SCHEMA &amp; ENTRY VALIDATION</span>
         </div>
         <p id="lc-desc">
-          Data is collected from forms, sensors, and apps—checking right away that required details are filled in properly.
+         Data is created every time shoppers browse, search, or place orders on platforms like Amazon.
         </p>
         <div class="packet-code-box" id="lc-output">
-          Example: Reject a form if the email is blank or the date is written wrong, and label where the data came from.
+        Example: Record each click, search, and order accurately while protecting customer account details.
         </div>
       </div>
     </div>
@@ -202,13 +202,13 @@
     <div class="telemetry-card tilt-card" style="margin-top: 26px;">
       <div class="card-top-bar">
         <span>DATA GOVERNANCE INSPECTOR</span>
-        <span id="gov-mode-badge" class="mode-badge is-raw">RAW DATA (UNPROTECTED)</span>
+        <span id="gov-mode-badge" class="mode-badge is-raw">RAW DATA (GENERATION)</span>
       </div>
 
       <div class="toggle-header-row">
         <div>
           <h3 style="margin-bottom: 4px;">Before vs. After: Cleaning &amp; Protecting Data</h3>
-          <p style="font-size: 0.88rem;">Click the button to see how personal details are cleaned and hidden before sharing:</p>
+          <p style="font-size: 0.88rem;">Click the button to see how raw shopper data is cleaned and protected before serving:</p>
         </div>
         <button type="button" id="gov-toggle-btn" class="hud-switch-btn">
           <i class="fa-solid fa-shield-halved"></i>
@@ -217,7 +217,7 @@
       </div>
 
       <div class="packet-code-box" id="gov-code-preview" style="margin-top: 14px; font-family: monospace; line-height: 1.65;">
-        Raw Form Entry → Name: "Nurul Aina" | IC: "060412-01-5528" | Phone: "011-23456789" | CGPA: "3.85" | Permission: Blank
+        Raw Click &amp; Order Log → Name: "Nurul Aina" | Phone: "011-23456789" | Address: "No 12, Jalan..." | Item: "Laptop Stand" | Duplicate: Yes
       </div>
     </div>
 
@@ -261,37 +261,37 @@
 
   <script>
     (function () {
- /* Interactive 5-Stage Pipeline Simulator */
+/* Interactive 5-Stage Pipeline Simulator (Matches S04-G4 Video) */
       const pipelineStages = [
         {
-          badge: "STAGE 01 // DATA ACQUISITION",
-          control: "CHECK: MISSING & WRONG ENTRIES",
-          desc: "Data is collected from forms, sensors, and apps—checking right away that required details are filled in properly.",
-          output: "Example: Reject a form if the email is blank or the date is written wrong, and label where the data came from."
+          badge: "STAGE 01 // GENERATION",
+          control: "UNDERCURRENT: SECURITY & SOURCE CHECKS",
+          desc: "Data is created every time shoppers browse, search, or place orders on platforms like Amazon.",
+          output: "Example: Record each click, search, and order accurately while protecting customer account details."
         },
         {
-          badge: "STAGE 02 // SECURE STORAGE",
-          control: "CHECK: SAFE ACCESS & BACKUPS",
-          desc: "Collected data is saved neatly in databases or cloud folders where only authorized people can view or edit it.",
-          output: "Example: Lock sensitive files with passwords, limit editing to the data team, and keep automatic backups."
+          badge: "STAGE 02 // STORAGE",
+          control: "UNDERCURRENT: ACCESS CONTROL & BACKUPS",
+          desc: "Raw activity and order records are saved safely in cloud storage so nothing gets lost.",
+          output: "Example: Keep data organized in secure cloud folders where only authorized systems can open it."
         },
         {
-          badge: "STAGE 03 // CLEANING & TRANSFORMATION",
-          control: "CHECK: FIXING MESSY & DUPLICATE DATA",
-          desc: "Duplicate rows are removed, blank spaces are fixed, and messy text is formatted into one clean, standard style.",
-          output: "Example: Remove repeated rows, change dates like '12/05/26' and 'May 12' into one standard format, and fix typos."
+          badge: "STAGE 03 // INGESTION",
+          control: "UNDERCURRENT: ORCHESTRATION & LIVE FLOW",
+          desc: "Data moves smoothly from apps, websites, and warehouse robots into the main system in real time or batches.",
+          output: "Example: Stream live order and warehouse updates automatically using tools like Amazon Kinesis."
         },
         {
-          badge: "STAGE 04 // ANALYTICS & VISUALIZATION",
-          control: "CHECK: ACCURATE CHARTS & TOTALS",
-          desc: "Clean data is turned into charts, summaries, and dashboards so teams can spot trends and make smart decisions.",
-          output: "Example: Double-check that chart totals match the real numbers before sharing a dashboard with the team."
+          badge: "STAGE 04 // TRANSFORMATION",
+          control: "UNDERCURRENT: CLEANING & STANDARDIZING",
+          desc: "Messy raw records are cleaned, duplicates are removed, and everything is formatted neatly for analysis.",
+          output: "Example: Fix missing fields, combine product and delivery logs, and standardize dates and prices."
         },
         {
-          badge: "STAGE 05 // GOVERNANCE & ARCHIVAL",
-          control: "CHECK: PRIVACY & SAFE CLEANUP",
-          desc: "Personal details are hidden to protect privacy, and old data that is no longer needed is safely archived or deleted.",
-          output: "Example: Hide IC numbers and phone numbers before sharing a dataset, and delete expired records safely."
+          badge: "STAGE 05 // SERVING",
+          control: "UNDERCURRENT: PRIVACY & RELIABLE DELIVERY",
+          desc: "Clean, ready-to-use data powers product recommendations, delivery routes, and business dashboards.",
+          output: "Example: Show 'Recommended for You' items to shoppers and help delivery teams pick faster routes."
         }
       ];
 
@@ -318,13 +318,13 @@
         isGoverned = !isGoverned;
         govBadge.classList.toggle("is-clean", isGoverned);
         govBadge.classList.toggle("is-raw", !isGoverned);
-        govBadge.textContent = isGoverned ? "CLEAN & SAFE DATA" : "RAW DATA (UNPROTECTED)";
+        govBadge.textContent = isGoverned ? "CLEAN & SAFE DATA (SERVING)" : "RAW DATA (GENERATION)";
         govBtn.querySelector("span").textContent = isGoverned
           ? "Show Raw Data"
           : "Clean & Protect Data";
         govPreview.textContent = isGoverned
-          ? 'Safe Shared Data → Student ID: "STU-01" | IC: "Hidden" | Phone: "Hidden" | CGPA: 3.85 | Permission: Approved'
-          : 'Raw Form Entry → Name: "Nurul Aina" | IC: "060412-01-5528" | Phone: "011-23456789" | CGPA: "3.85" | Permission: Blank';
+          ? 'Ready for Recommendations → User ID: "USR-01" | Phone: "Hidden" | Address: "Johor Bahru" | Category: "Electronics" | Status: Verified'
+          : 'Raw Click & Order Log → Name: "Nurul Aina" | Phone: "011-23456789" | Address: "No 12, Jalan..." | Item: "Laptop Stand" | Duplicate: Yes';
       });
 
       /* 4-Lens Reflection Terminal */
