@@ -101,8 +101,6 @@
   <main class="section subpage-main">
     <div class="section-header" data-num="03">
       <h1 class="section-title">Data Lifecycle Video</h1>
-      <p class="section-hint">Themes: End-to-End Data Lifecycle, Pipeline Architecture &amp; Data Governance</p>
-    </div>
 
     <!-- Video Walkthrough & Summary Split -->
     <div class="evidence-split-grid">
@@ -123,7 +121,7 @@
         </div>
 
         <p class="artifact-caption">
-          <i class="fa-brands fa-youtube"></i> Walkthrough illustrating how raw data flows across acquisition, storage, transformation, analytics, and governance.
+          <i class="fa-brands fa-youtube"></i> The beginning of the talk by Muhammad Haziq.
         </p>
       </div>
 
@@ -137,7 +135,7 @@
           Every reliable data product follows a structured lifecycle. In this video artifact, we break down how raw records move from initial collection into secure storage, undergo cleaning and transformation, power visual analytics, and stay protected under strict <strong>data governance and privacy</strong> rules.
         </p>
         <p style="font-size: 0.9rem;">
-          Rather than treating data handling as a one-off task, the lifecycle shows that <strong>data quality, lineage tracking, and ethical protection</strong> must be built into every stage from start to finish.
+          Rather than treating data handling as a one-off task, the lifecycle shows that <strong>data quality, lineage tracking, and ethical protection</strong> must be built from start to finish in every single stage.
         </p>
 
         <div class="tags">
@@ -192,10 +190,10 @@
           <span id="lc-control">CONTROL: SCHEMA &amp; ENTRY VALIDATION</span>
         </div>
         <p id="lc-desc">
-          Data is collected from forms, sensors, APIs, and enterprise databases—checking required fields and formats right at the entry point.
+          Data is collected from forms, sensors, and apps—checking right away that required details are filled in properly.
         </p>
         <div class="packet-code-box" id="lc-output">
-          Pipeline Checkpoint: Reject malformed timestamps and tag every incoming record with its source and ingestion time.
+          Example: Reject a form if the email is blank or the date is written wrong, and label where the data came from.
         </div>
       </div>
     </div>
@@ -245,7 +243,7 @@
         </div>
         <h4 id="ref-lens-title">Data Engineering Is an End-to-End Responsibility</h4>
         <p id="ref-lens-body">
-          Creating this walkthrough helped me see how every stage of the data lifecycle depends on the previous one. Even the best chart or machine learning model fails if acquisition is noisy or if personal data is left unprotected without proper governance.
+          Seeing this walkthrough have become an eye opening for me on how every stage of the data lifecycle depends on the previous one. Even the best chart or machine learning model fails if acquisition ibecomes problematic or if personal data is left unprotected without secure and tight governance.
         </p>
       </div>
     </div>
@@ -263,37 +261,37 @@
 
   <script>
     (function () {
-      /* Interactive 5-Stage Pipeline Simulator */
+ /* Interactive 5-Stage Pipeline Simulator */
       const pipelineStages = [
         {
           badge: "STAGE 01 // DATA ACQUISITION",
-          control: "CONTROL: SCHEMA & ENTRY VALIDATION",
-          desc: "Data is collected from forms, sensors, APIs, and enterprise databases—checking required fields and formats right at the entry point.",
-          output: "Pipeline Checkpoint: Reject malformed timestamps and tag every incoming record with its source and ingestion time."
+          control: "CHECK: MISSING & WRONG ENTRIES",
+          desc: "Data is collected from forms, sensors, and apps—checking right away that required details are filled in properly.",
+          output: "Example: Reject a form if the email is blank or the date is written wrong, and label where the data came from."
         },
         {
           badge: "STAGE 02 // SECURE STORAGE",
-          control: "CONTROL: ACCESS ROLES & BACKUPS",
-          desc: "Ingested records are organized into structured relational databases or cloud object storage with role-based access controls.",
-          output: "Pipeline Checkpoint: Encrypt sensitive tables at rest and restrict raw write access to authorized ETL services."
+          control: "CHECK: SAFE ACCESS & BACKUPS",
+          desc: "Collected data is saved neatly in databases or cloud folders where only authorized people can view or edit it.",
+          output: "Example: Lock sensitive files with passwords, limit editing to the data team, and keep automatic backups."
         },
         {
           badge: "STAGE 03 // CLEANING & TRANSFORMATION",
-          control: "CONTROL: DEDUPLICATION & NORMALIZATION",
-          desc: "Duplicate rows are removed, missing values are handled consistently, and raw fields are standardized into analytics-ready schemas.",
-          output: "Pipeline Checkpoint: Log transformation rules so every metric can be traced back to its source."
+          control: "CHECK: FIXING MESSY & DUPLICATE DATA",
+          desc: "Duplicate rows are removed, blank spaces are fixed, and messy text is formatted into one clean, standard style.",
+          output: "Example: Remove repeated rows, change dates like '12/05/26' and 'May 12' into one standard format, and fix typos."
         },
         {
           badge: "STAGE 04 // ANALYTICS & VISUALIZATION",
-          control: "CONTROL: ACCURATE METRIC DEFINITIONS",
-          desc: "Cleaned datasets power queries, dashboards, and statistical summaries that help organizations make evidence-based decisions.",
-          output: "Pipeline Checkpoint: Verify aggregations against source totals before publishing reports."
+          control: "CHECK: ACCURATE CHARTS & TOTALS",
+          desc: "Clean data is turned into charts, summaries, and dashboards so teams can spot trends and make smart decisions.",
+          output: "Example: Double-check that chart totals match the real numbers before sharing a dashboard with the team."
         },
         {
           badge: "STAGE 05 // GOVERNANCE & ARCHIVAL",
-          control: "CONTROL: PRIVACY, LINEAGE & RETENTION",
-          desc: "Personal identifiers are masked, data lineage is documented, and outdated records are archived or disposed of safely.",
-          output: "Pipeline Checkpoint: Enforce PDPA-aligned privacy rules and clear retention schedules across all datasets."
+          control: "CHECK: PRIVACY & SAFE CLEANUP",
+          desc: "Personal details are hidden to protect privacy, and old data that is no longer needed is safely archived or deleted.",
+          output: "Example: Hide IC numbers and phone numbers before sharing a dataset, and delete expired records safely."
         }
       ];
 
